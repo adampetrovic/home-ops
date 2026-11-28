@@ -44,7 +44,7 @@ spec:
           app:
             image:
               repository: ghcr.io/adampetrovic/stash-uploader
-              tag: 0.1.7@sha256:2662ec1d5e6863b2bb98b96996c7c63b02db7276050697241709b532519779cf
+              tag: 0.1.8@sha256:085d237e4900b12c15fc04266a6f1ef1bfa8fe01706b4279bdb480bcec4bc074
             env:
               TZ: "Australia/Sydney"
               PORT: &port 8080

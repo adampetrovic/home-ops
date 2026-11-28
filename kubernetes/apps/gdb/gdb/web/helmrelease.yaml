@@ -35,7 +35,7 @@ spec:
                 protocol: TCP
             image:
               repository: ghcr.io/adampetrovic/gdb-web
-              tag: 1.16.1@sha256:8b03db7c6ded9ac17bda0e8edeea3d2f6e54bd93a83f5674f423e1f8e72cfdb7
+              tag: 1.16.2@sha256:1badf478a3061c164874e31ff067ad0ef8cc10b5aa8e8993df84f567a210cd22
             envFrom:
               - secretRef:
                   name: gdb-secret
