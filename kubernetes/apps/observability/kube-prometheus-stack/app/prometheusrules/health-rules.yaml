@@ -19,6 +19,18 @@ spec:
           for: 3m
           labels:
             severity: critical
+    - name: nfs
+      rules:
+        - alert: NFSStaleFileHandles
+          annotations:
+            description: >-
+              {{ $labels.instance }} rejected {{ $value | humanize }} NFS requests with a stale file handle in the last 5m.
+              Pods that mounted a share before the NFS server re-exported it cannot read their files and must be recreated.
+            summary: Pods are holding stale NFS mounts.
+          expr: increase(node_nfsd_file_handles_stale_total{job="unas-node"}[5m]) > 10
+          for: 10m
+          labels:
+            severity: critical
     - name: secrets-and-certificates
       rules:
         - alert: ExternalSecretNotReady
