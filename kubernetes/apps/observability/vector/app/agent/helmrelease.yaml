@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/timberio/vector
-              tag: 0.62.0-alpine@sha256:149c77c09aabf16a3aa543abf9cea2e2152c1d9a7d4a45669fe7ad05f4ed8b27
+              tag: 0.63.0-alpine@sha256:de96ff111a4a060b655d75d0d2a3ced2e6d8c83399803b726e4800fc2a1dd343
             env:
               VECTOR_DANGEROUSLY_ALLOW_ENV_VAR_INTERPOLATION: "true"
               VECTOR_SELF_NODE_NAME:
