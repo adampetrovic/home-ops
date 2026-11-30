@@ -28,7 +28,7 @@ spec:
           babybuddy:
             image:
               repository: ghcr.io/linuxserver/babybuddy
-              tag: 2.11.0@sha256:e0c9c6502c1b75ceb5e007b22a618bfe1ddc22aab15baef7e2ce0b1904461a32
+              tag: 2.11.0@sha256:c74929b408f641aa355da96531d9c2e6e4f9923f9e861e8eaf50021954a81cb9
             env:
               TZ: Australia/Sydney
               CSRF_TRUSTED_ORIGINS: https://baby.petrovic.network
