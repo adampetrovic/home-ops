@@ -45,3 +45,20 @@ spec:
           for: 10m
           labels:
             severity: warning
+
+    - name: etcd-disk
+      rules:
+        - alert: etcdWalFsyncDegraded
+          annotations:
+            description: >-
+              etcd instance {{ $labels.instance }}: the 99th percentile WAL fsync
+              takes {{ $value | humanizeDuration }}. The control-plane system disks
+              normally sync in under 3ms, so the disk under this member is degraded
+              or contended.
+            summary: etcd WAL fsync is far slower than the system disk's baseline.
+          expr: |-
+            histogram_quantile(0.99, sum by (job, instance, le) (rate(etcd_disk_wal_fsync_duration_seconds_bucket{job=~".*etcd.*"}[10m])))
+            > 0.01
+          for: 15m
+          labels:
+            severity: warning
