@@ -2,7 +2,7 @@
 # Kubernetes
 kubectl = "1.37.3"
 helm = "4.3.2"
-helmfile = "1.8.5"
+helmfile = "1.8.6"
 kustomize = "5.8.3"
 flux2 = "2.10.1"
 "aqua:home-operations/flate" = "0.8.0"
@@ -22,6 +22,6 @@ just = "1.59.0"
 gh = "2.106.0"
 
 # Linting
-uv = "0.13.10"
+uv = "0.13.12"
 yamllint = "1.38.0"
 shellcheck = "0.11.0"
