@@ -59,6 +59,8 @@ spec:
             image: *image
             env:
               TZ: Australia/Sydney
+              # gunicorn puts its control socket in $HOME, which is / for this user.
+              HOME: /tmp
               TANDOOR_PORT: &port 8080
               ALLOWED_HOSTS: &host tandoor.${SECRET_PUBLIC_DOMAIN}
               CSRF_TRUSTED_ORIGINS: https://tandoor.${SECRET_PUBLIC_DOMAIN}
@@ -72,6 +74,10 @@ spec:
               ENABLE_SIGNUP: "0"
               SOCIAL_PROVIDERS: allauth.socialaccount.providers.openid_connect
               SOCIALACCOUNT_ONLY: "1"
+              # allauth's system check refuses SOCIALACCOUNT_ONLY unless email verification is
+              # off; Tandoor copies this to SOCIALACCOUNT_EMAIL_VERIFICATION. Authelia vouches
+              # for the address, and there is no SMTP to send verification mail anyway.
+              ACCOUNT_EMAIL_VERIFICATION: none
               # Link the first Authelia login to the /setup account with the same email.
               SOCIALACCOUNT_EMAIL_AUTHENTICATION: "1"
               SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT: "1"
