@@ -1,0 +1,165 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app tandoor
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 3
+  values:
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      labels:
+        policy.petrovic.network/public-app: "true"
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      tandoor:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        initContainers:
+          # boot.sh renders its nginx config next to the template in
+          # /opt/recipes/http.d. Seed a writable copy so the root filesystem
+          # can stay read-only.
+          http-d:
+            image: &image
+              repository: ghcr.io/tandoorrecipes/recipes
+              tag: 2.7.9@sha256:a131a8a43fa3811c1e5127f73059c95324c0fd6208564f29f2109fd5b2b84424
+            command:
+              - sh
+              - -c
+              - cp -r /opt/recipes/http.d/. /http.d/
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+        containers:
+          # The image runs its own nginx (static/media) in front of gunicorn on a
+          # unix socket; boot.sh migrates and collects static files on every start.
+          app:
+            image: *image
+            env:
+              TZ: Australia/Sydney
+              TANDOOR_PORT: &port 8080
+              ALLOWED_HOSTS: &host tandoor.${SECRET_PUBLIC_DOMAIN}
+              CSRF_TRUSTED_ORIGINS: https://tandoor.${SECRET_PUBLIC_DOMAIN}
+              DB_ENGINE: django.db.backends.postgresql
+              POSTGRES_HOST: postgres-rw.database.svc.cluster.local
+              POSTGRES_PORT: "5432"
+              POSTGRES_DB: tandoor
+              # Authelia only. The /setup superuser and anyone holding a Tandoor invite link
+              # can create an account; ENABLE_SIGNUP=0 also blocks uninvited SSO sign-ups.
+              # Password login stays reachable at /accounts/login/?form=1 as break-glass.
+              ENABLE_SIGNUP: "0"
+              SOCIAL_PROVIDERS: allauth.socialaccount.providers.openid_connect
+              SOCIALACCOUNT_ONLY: "1"
+              # Link the first Authelia login to the /setup account with the same email.
+              SOCIALACCOUNT_EMAIL_AUTHENTICATION: "1"
+              SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT: "1"
+              # Cloudflare edge (client IP) -> cloudflared -> envoy -> built-in nginx.
+              ALLAUTH_TRUSTED_PROXY_COUNT: "3"
+              GUNICORN_WORKERS: "2"
+              GUNICORN_THREADS: "2"
+              # Paprika exports embed photos; keep headroom over the 10 MB default.
+              MAX_ZIP_FILE_SIZE: "25"
+            envFrom:
+              - secretRef:
+                  name: tandoor-secret
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: &httpGet
+                    path: /accounts/login/
+                    port: *port
+                    httpHeaders:
+                      - name: Host
+                        value: *host
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 60
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: *httpGet
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: *httpGet
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+            resources:
+              requests:
+                cpu: 25m
+                memory: 384Mi
+              limits:
+                memory: 1Gi
+            securityContext: *securityContext
+    service:
+      app:
+        controller: tandoor
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/enabled: "true"
+        hostnames:
+          - "tandoor.${SECRET_PUBLIC_DOMAIN}"
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+    persistence:
+      data:
+        existingClaim: *app
+        advancedMounts:
+          tandoor:
+            app:
+              - path: /opt/recipes/mediafiles
+      http-d:
+        type: emptyDir
+        advancedMounts:
+          tandoor:
+            http-d:
+              - path: /http.d
+            app:
+              - path: /opt/recipes/http.d
+      static:
+        type: emptyDir
+        advancedMounts:
+          tandoor:
+            app:
+              - path: /opt/recipes/staticfiles
+      tmp:
+        type: emptyDir
+        advancedMounts:
+          tandoor:
+            app:
+              - path: /tmp
