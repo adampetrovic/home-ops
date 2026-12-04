@@ -1,0 +1,198 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app sparkyfitness
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 3
+  values:
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      labels:
+        policy.petrovic.network/public-app: "true"
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      sparkyfitness:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          # nginx serves the SPA and proxies /api, /uploads and /health-data to the
+          # server container over loopback, so the backend never needs a Service.
+          app:
+            image:
+              repository: mirror.gcr.io/codewithcj/sparkyfitness
+              tag: v1.13.2@sha256:155cb6ad2cc0de06007199f5ba7628c37bdeedbe10068527d855e6f2fc961837
+            env:
+              TZ: Australia/Sydney
+              NGINX_LISTEN_PORT: &port 8080
+              SPARKY_FITNESS_FRONTEND_URL: &url https://sparkyfitness.${SECRET_PUBLIC_DOMAIN}
+              SPARKY_FITNESS_SERVER_HOST: 127.0.0.1
+              SPARKY_FITNESS_SERVER_PORT: &serverPort 3010
+            probes:
+              liveness: &frontendProbes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *frontendProbes
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 128Mi
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+          server:
+            image:
+              repository: mirror.gcr.io/codewithcj/sparkyfitness_server
+              tag: v1.13.2@sha256:4fb4dbf6b10683c838141574bfe01cd64e0793a321a1c0b3c8f2d9c60e2c043c
+            env:
+              TZ: Australia/Sydney
+              NODE_ENV: production
+              SPARKY_FITNESS_LOG_LEVEL: INFO
+              SPARKY_FITNESS_SERVER_PORT: *serverPort
+              SPARKY_FITNESS_FRONTEND_URL: *url
+              SPARKY_FITNESS_DB_HOST: postgres-rw.database.svc.cluster.local
+              SPARKY_FITNESS_DB_PORT: "5432"
+              SPARKY_FITNESS_DB_NAME: sparkyfitness
+              # Only reachable through the Cloudflare Tunnel, which always sets this header.
+              SPARKY_FITNESS_REAL_IP_HEADER: CF-Connecting-IP
+              # Authelia is the only way in. Password and magic-link auth are off, which
+              # also removes /sign-up/email; accounts are created on first SSO login.
+              # DISABLE_SIGNUP must stay "false": it blocks every user creation, SSO included.
+              SPARKY_FITNESS_OIDC_AUTH_ENABLED: "true"
+              SPARKY_FITNESS_OIDC_PROVIDER_SLUG: authelia
+              SPARKY_FITNESS_OIDC_PROVIDER_NAME: Authelia
+              SPARKY_FITNESS_OIDC_ISSUER_URL: https://auth.${SECRET_PUBLIC_DOMAIN}
+              SPARKY_FITNESS_OIDC_CLIENT_ID: sparkyfitness
+              SPARKY_FITNESS_OIDC_SCOPE: openid email profile groups
+              SPARKY_FITNESS_OIDC_ADMIN_GROUP: admin
+              SPARKY_FITNESS_OIDC_AUTO_REGISTER: "true"
+              SPARKY_FITNESS_DISABLE_EMAIL_LOGIN: "true"
+              SPARKY_FITNESS_DISABLE_MAGIC_LINK_LOGIN: "true"
+              SPARKY_FITNESS_DISABLE_SIGNUP: "false"
+            envFrom:
+              - secretRef:
+                  name: sparkyfitness-secret
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/health
+                    port: *serverPort
+                  periodSeconds: 5
+                  timeoutSeconds: 5
+                  failureThreshold: 60
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/health
+                    port: *serverPort
+                  periodSeconds: 10
+                  timeoutSeconds: 10
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/health/ready
+                    port: *serverPort
+                  periodSeconds: 10
+                  timeoutSeconds: 10
+                  failureThreshold: 3
+            resources:
+              requests:
+                cpu: 25m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+            securityContext: *securityContext
+    service:
+      app:
+        controller: sparkyfitness
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/enabled: "true"
+        hostnames:
+          - "sparkyfitness.${SECRET_PUBLIC_DOMAIN}"
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+    persistence:
+      data:
+        existingClaim: *app
+        advancedMounts:
+          sparkyfitness:
+            server:
+              - path: /app/SparkyFitnessServer/uploads
+                subPath: uploads
+              - path: /app/SparkyFitnessServer/backup
+                subPath: backup
+      tmp:
+        type: emptyDir
+        advancedMounts:
+          sparkyfitness:
+            app:
+              - path: /tmp
+                subPath: app
+            server:
+              - path: /tmp
+                subPath: server
+              - path: /app/SparkyFitnessServer/temp_uploads
+                subPath: temp-uploads
+      nginx-cache:
+        type: emptyDir
+        advancedMounts:
+          sparkyfitness:
+            app:
+              - path: /var/cache/nginx
+      nginx-run:
+        type: emptyDir
+        advancedMounts:
+          sparkyfitness:
+            app:
+              - path: /run
+      nginx-conf:
+        type: emptyDir
+        advancedMounts:
+          sparkyfitness:
+            app:
+              - path: /etc/nginx/conf.d
