@@ -67,6 +67,38 @@ spec:
               kind: Deployment
               name: (kustomize-controller|helm-controller|source-controller)
           - patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: all
+              spec:
+                template:
+                  spec:
+                    containers:
+                      - name: manager
+                        resources:
+                          requests:
+                            memory: 256Mi
+            target:
+              kind: Deployment
+              name: kustomize-controller
+          - patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: all
+              spec:
+                template:
+                  spec:
+                    containers:
+                      - name: manager
+                        resources:
+                          requests:
+                            memory: 128Mi
+            target:
+              kind: Deployment
+              name: helm-controller
+          - patch: |
               - op: add
                 path: /spec/template/spec/containers/0/args/-
                 value: --concurrent=20

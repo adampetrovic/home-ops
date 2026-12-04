@@ -68,7 +68,7 @@ spec:
               capabilities: { drop: ["ALL"] }
             resources:
               requests:
-                cpu: 251m
+                cpu: 50m
                 memory: 3Gi
                 ephemeral-storage: 25Gi
               limits:

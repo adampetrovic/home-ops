@@ -48,8 +48,8 @@ spec:
               QBT_TORRENTING_PORT: &port-bt 50413
             resources:
               requests:
-                cpu: 505m
-                memory: 4Gi
+                cpu: 100m
+                memory: 1Gi
               limits:
                 memory: 8Gi
             probes:

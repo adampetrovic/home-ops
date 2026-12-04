@@ -102,10 +102,10 @@ spec:
         retentionSize: 18GB
         resources:
           requests:
-            cpu: 100m
-            memory: 2560Mi
+            cpu: 200m
+            memory: 3Gi
           limits:
-            memory: 4Gi
+            memory: 6Gi
         storageSpec:
           volumeClaimTemplate:
             spec:

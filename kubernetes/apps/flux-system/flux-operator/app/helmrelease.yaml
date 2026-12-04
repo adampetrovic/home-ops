@@ -18,6 +18,9 @@ spec:
       retries: 3
       strategy: rollback
   values:
+    resources:
+      requests:
+        memory: 256Mi
     serviceMonitor:
       create: true
     web:

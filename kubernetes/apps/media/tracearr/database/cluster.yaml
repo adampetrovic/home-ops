@@ -40,7 +40,7 @@ spec:
   enablePDB: true
   resources:
     requests:
-      cpu: 25m
+      cpu: 100m
       memory: 1Gi
     limits:
       memory: 4Gi

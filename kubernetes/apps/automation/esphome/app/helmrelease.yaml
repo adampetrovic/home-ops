@@ -32,8 +32,8 @@ spec:
               ESPHOME_DASHBOARD_USE_PING: true
             resources:
               requests:
-                cpu: 407m
-                memory: 2Gi
+                cpu: 50m
+                memory: 512Mi
               limits:
                 memory: 6Gi
           codeserver:

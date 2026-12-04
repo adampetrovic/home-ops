@@ -68,7 +68,7 @@ spec:
             resources:
               requests:
                 cpu: 100m
-                memory: 6Gi
+                memory: 4Gi
               limits:
                 gpu.intel.com/i915: 1
                 memory: 8Gi
@@ -131,7 +131,7 @@ spec:
             resources:
               requests:
                 cpu: 100m
-                memory: 2Gi
+                memory: 1280Mi
               limits:
                 memory: 4Gi
         pod:

@@ -72,14 +72,14 @@ spec:
             logRotator: {}
             plugin:
               requests:
-                cpu: 250m
-                memory: 512Mi
+                cpu: 25m
+                memory: 128Mi
               limits:
                 memory: 1Gi
             registrar:
               requests:
-                cpu: 50m
-                memory: 128Mi
+                cpu: 10m
+                memory: 32Mi
               limits:
                 memory: 256Mi
         controllerPlugin:
@@ -92,8 +92,8 @@ spec:
             logRotator: {}
             attacher:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
             omapGenerator:
@@ -104,25 +104,26 @@ spec:
                 memory: 1Gi
             plugin:
               requests:
-                memory: 512Mi
+                cpu: 25m
+                memory: 128Mi
               limits:
                 memory: 1Gi
             provisioner:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
             resizer:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
             snapshotter:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
       cephfs:
@@ -152,14 +153,14 @@ spec:
             logRotator: {}
             plugin:
               requests:
-                cpu: 250m
-                memory: 512Mi
+                cpu: 25m
+                memory: 128Mi
               limits:
                 memory: 1Gi
             registrar:
               requests:
-                cpu: 50m
-                memory: 128Mi
+                cpu: 10m
+                memory: 32Mi
               limits:
                 memory: 256Mi
         controllerPlugin:
@@ -172,33 +173,33 @@ spec:
             logRotator: {}
             attacher:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
             omapGenerator: {}
             plugin:
               requests:
-                cpu: 250m
-                memory: 512Mi
+                cpu: 25m
+                memory: 128Mi
               limits:
                 memory: 1Gi
             provisioner:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
             resizer:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
             snapshotter:
               requests:
-                cpu: 100m
-                memory: 128Mi
+                cpu: 10m
+                memory: 96Mi
               limits:
                 memory: 256Mi
       nfs:

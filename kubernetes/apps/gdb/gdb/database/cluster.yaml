@@ -26,10 +26,10 @@ spec:
   enablePDB: true
   resources:
     requests:
-      cpu: 100m
-      memory: 768Mi
+      cpu: 500m
+      memory: 1Gi
     limits:
-      memory: 2Gi
+      memory: 3Gi
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true

@@ -20,6 +20,9 @@ spec:
   values:
     replicas: 2
     kind: Deployment
+    resources:
+      requests:
+        cpu: 50m
     deschedulerPolicyAPIVersion: descheduler/v1alpha2
     deschedulerPolicy:
       profiles:
