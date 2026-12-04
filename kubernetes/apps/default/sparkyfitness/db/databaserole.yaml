@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: sparkyfitness
+spec:
+  cluster:
+    name: postgres
+  name: sparkyfitness
+  ensure: present
+  login: true
+  passwordSecret:
+    name: sparkyfitness-db-credentials
+  databaseRoleReclaimPolicy: retain
+---
+# Runtime role for RLS-enforced queries. Pre-created here so the owner role above
+# never needs CREATEROLE: SparkyFitness skips CREATE ROLE when it already exists and
+# the owner grants it table/function privileges on startup.
+# https://github.com/CodeWithCJ/SparkyFitness/blob/main/docs/src/install/external-database.md
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: sparkyfitness-app
+spec:
+  cluster:
+    name: postgres
+  name: sparkyfitness_app
+  ensure: present
+  login: true
+  passwordSecret:
+    name: sparkyfitness-app-db-credentials
+  databaseRoleReclaimPolicy: retain
