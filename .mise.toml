@@ -19,9 +19,9 @@ talosctl = "1.14.7"
 jq = "1.8.2"
 yq = "4.54.3"
 just = "1.59.0"
-gh = "2.106.0"
+gh = "2.106.1"
 
 # Linting
-uv = "0.13.12"
+uv = "0.13.13"
 yamllint = "1.38.0"
 shellcheck = "0.12.0"
