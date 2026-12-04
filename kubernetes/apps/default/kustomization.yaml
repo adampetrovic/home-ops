@@ -18,3 +18,4 @@ resources:
   - ./paperless-ngx/ks.yaml
   - ./readeck/ks.yaml
   - ./sparkyfitness/ks.yaml
+  - ./tandoor/ks.yaml

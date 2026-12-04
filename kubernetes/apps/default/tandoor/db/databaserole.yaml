@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: tandoor
+spec:
+  cluster:
+    name: postgres
+  name: tandoor
+  ensure: present
+  login: true
+  passwordSecret:
+    name: tandoor-db-credentials
+  databaseRoleReclaimPolicy: retain
