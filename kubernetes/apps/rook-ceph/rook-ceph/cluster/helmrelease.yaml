@@ -138,6 +138,18 @@ spec:
             memory: 128Mi
           limits:
             memory: 256Mi
+        logcollector:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            memory: 1Gi
+        crashcollector:
+          requests:
+            cpu: 10m
+            memory: 60Mi
+          limits:
+            memory: 60Mi
       crashCollector:
         disable: false
       dashboard:
