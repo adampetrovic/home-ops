@@ -12,6 +12,7 @@ resources:
   - ./esphome/ks.yaml
   - ./frigate/ks.yaml
   - ./garmin-grafana/ks.yaml
+  - ./garmin-sparky-sync/ks.yaml
   - ./go2rtc/ks.yaml
   - ./go2rtc-split/ks.yaml
   - ./home-assistant/ks.yaml

@@ -1,0 +1,79 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app garmin-sparky-sync
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  maxHistory: 2
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      strategy: rollback
+  uninstall:
+    keepHistory: false
+  values:
+    controllers:
+      garmin-sparky-sync:
+        type: cronjob
+        annotations:
+          reloader.stakater.com/auto: "true"
+        cronjob:
+          # garmin-grafana refreshes InfluxDB every 5 minutes; each run re-sends the last few days.
+          schedule: "*/30 * * * *"
+          timeZone: Australia/Sydney
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 3
+          ttlSecondsAfterFinished: 86400
+          backoffLimit: 1
+        pod:
+          automountServiceAccountToken: false
+          securityContext:
+            runAsUser: 65532
+            runAsGroup: 65532
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+        containers:
+          app:
+            image:
+              repository: ghcr.io/adampetrovic/garmin-sparky-sync
+              tag: 0.1.0@sha256:17bce2af8822fea86105b4adaf26904c7778bcfe6afcde7b2ce35bc7343cd580
+            env:
+              INFLUXDB_URL: http://influxdb.observability.svc.cluster.local:8086
+              INFLUXDB_DATABASE: GarminStats
+              # nginx in the SparkyFitness pod serves /api.
+              SPARKY_URL: http://sparkyfitness.default.svc.cluster.local:8080
+              SYNC_TIMEZONE: Australia/Sydney
+              SYNC_DAYS: "3"
+            envFrom:
+              - secretRef:
+                  name: garmin-sparky-sync-secret
+            probes:
+              liveness:
+                enabled: false
+              readiness:
+                enabled: false
+              startup:
+                enabled: false
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                memory: 128Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
