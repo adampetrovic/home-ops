@@ -23,18 +23,12 @@ spec:
   values:
     controllers:
       garmin-sparky-sync:
-        type: cronjob
+        # Watch mode: checks InfluxDB every minute for a new watch sync recorded by
+        # garmin-grafana, then re-sends the last few days to SparkyFitness (plus an
+        # hourly safety-net sync). One replica; Recreate so two never run at once.
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
-        cronjob:
-          # garmin-grafana refreshes InfluxDB every 5 minutes; each run re-sends the last few days.
-          schedule: "*/30 * * * *"
-          timeZone: Australia/Sydney
-          concurrencyPolicy: Forbid
-          successfulJobsHistory: 1
-          failedJobsHistory: 3
-          ttlSecondsAfterFinished: 86400
-          backoffLimit: 1
         pod:
           automountServiceAccountToken: false
           securityContext:
@@ -47,7 +41,9 @@ spec:
           app:
             image:
               repository: ghcr.io/adampetrovic/garmin-sparky-sync
-              tag: 0.1.0@sha256:17bce2af8822fea86105b4adaf26904c7778bcfe6afcde7b2ce35bc7343cd580
+              tag: 0.2.0@sha256:615b252e3a64d9df2854cf6f42425740daa74ed816628509201a1fcf23ff184e
+            args:
+              - --watch
             env:
               INFLUXDB_URL: http://influxdb.observability.svc.cluster.local:8086
               INFLUXDB_DATABASE: GarminStats
