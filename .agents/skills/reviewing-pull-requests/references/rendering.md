@@ -8,13 +8,13 @@ With git history, diff it against the base, which flate renders from that
 revision's Git objects:
 
 ```
-flate diff hr <name> --base origin/main --path kubernetes/apps/<namespace> --no-progress -o diff
+flate diff hr <name> --base origin/main --path kubernetes/apps/<namespace> --supply .flate/supply.yaml --no-progress -o diff
 ```
 
 Without history, as in kritika's checkout, build the head alone:
 
 ```
-flate build hr <name> --path kubernetes/apps/<namespace> --no-progress
+flate build hr <name> --path kubernetes/apps/<namespace> --supply .flate/supply.yaml --no-progress
 ```
 
 A HelmRelease whose Kustomization depends on one in another namespace is
@@ -22,7 +22,7 @@ reported as blocked there; render it from the whole tree instead, which
 takes several times the memory:
 
 ```
-flate build hr <name> -n <namespace> --path kubernetes/apps --no-progress
+flate build hr <name> -n <namespace> --path kubernetes/apps --supply .flate/supply.yaml --no-progress
 ```
 
 A named render selects the HelmRelease and the inputs it needs. flate
@@ -36,7 +36,10 @@ about the change.
 A render that succeeds is an offline approximation of what the cluster
 applies: CRDs and Secrets are left out, patches Flux applies from a parent
 Kustomization are not, and templates that branch on Kubernetes
-capabilities see flate's bundled version, not the cluster's. Within that,
+capabilities see flate's bundled version, not the cluster's. A
+`${SECRET_*}` variable renders as `placeholder` from `.flate/supply.yaml`,
+or empty where that file has no stand-in for the namespace; neither is the
+real value, and neither is a finding. Within that,
 take the label values, resource names and ports the search for
 dependents needs from the render rather than from a reading of the template.
 When the whole output is too long, narrow a build with `--only-kinds <kind>`

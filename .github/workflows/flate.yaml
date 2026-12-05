@@ -18,6 +18,7 @@ env:
   FLATE_NO_PROGRESS: "true"
   # Rendering from kubernetes/flux/cluster needs the cluster-vars Secret, which exists only in the cluster
   FLATE_PATH: kubernetes/apps
+  FLATE_SUPPLY: .flate/supply.yaml
 
 jobs:
   filter:
@@ -32,6 +33,7 @@ jobs:
         with:
           patterns: |-
             kubernetes/**/*
+            .flate/**/*
             .github/workflows/flate.yaml
 
   test:
