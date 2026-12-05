@@ -1,0 +1,14 @@
+---
+# Stand-in for the in-cluster cluster-vars Secret so offline renders get string values.
+# flate reads substituteFrom in the Kustomization's namespace; add one per namespace that needs it.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-vars
+  namespace: network
+stringData:
+  SECRET_CLOUDFLARE_ACCOUNT_ID: placeholder
+  SECRET_CLOUDFLARE_EMAIL: placeholder
+  SECRET_CLOUDFLARE_TUNNEL_ID: placeholder
+  SECRET_PLEX_DOMAIN: placeholder
+  SECRET_PUBLIC_DOMAIN: placeholder

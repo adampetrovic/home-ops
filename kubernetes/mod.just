@@ -47,9 +47,9 @@ build:
 [doc('Render every Flux Kustomization and HelmRelease offline with flate')]
 test:
     cd "{{ repo_root }}"
-    flate test --path kubernetes/apps
+    flate test --path kubernetes/apps --supply .flate/supply.yaml
 
 [doc('Diff the rendered cluster against a Git revision with flate')]
 diff base='origin/main':
     cd "{{ repo_root }}"
-    flate diff --path kubernetes/apps --base "{{ base }}" --output diff
+    flate diff --path kubernetes/apps --supply .flate/supply.yaml --base "{{ base }}" --output diff
