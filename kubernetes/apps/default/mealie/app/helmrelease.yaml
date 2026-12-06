@@ -51,6 +51,8 @@ spec:
               POSTGRES_SERVER: postgres-rw.database.svc.cluster.local
               POSTGRES_PORT: "5432"
               POSTGRES_DB: mealie
+              DEFAULT_GROUP: Petrovic
+              DEFAULT_HOUSEHOLD: Petrovic
               ALLOW_SIGNUP: "false"
               # Phones stay signed in for 30 days.
               TOKEN_TIME: "720"
