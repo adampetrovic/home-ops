@@ -1,0 +1,132 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app mealie
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 3
+  values:
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      mealie:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          # One container: uvicorn serves the API and the built frontend; run.sh
+          # migrates the database on every start.
+          app:
+            image:
+              repository: ghcr.io/mealie-recipes/mealie
+              tag: v3.32.0@sha256:fcf6e2da559d9cc5f8409218c735a5d95d41ba3dfb1796013807acea8258a112
+            env:
+              TZ: Australia/Sydney
+              # run.sh only switches user when started as root; matching PUID skips that.
+              PUID: "65534"
+              PGID: "65534"
+              HOME: /tmp
+              API_PORT: &port 9000
+              BASE_URL: https://mealie.petrovic.network
+              DB_ENGINE: postgres
+              POSTGRES_SERVER: postgres-rw.database.svc.cluster.local
+              POSTGRES_PORT: "5432"
+              POSTGRES_DB: mealie
+              ALLOW_SIGNUP: "false"
+              # Phones stay signed in for 30 days.
+              TOKEN_TIME: "720"
+              # Authelia login; anyone with an Authelia account gets a Mealie user on first
+              # sign-in, and LLDAP's admin group becomes Mealie admins. Password login stays
+              # available for accounts created inside Mealie.
+              OIDC_AUTH_ENABLED: "true"
+              OIDC_SIGNUP_ENABLED: "true"
+              OIDC_CONFIGURATION_URL: https://auth.petrovic.network/.well-known/openid-configuration
+              OIDC_CLIENT_ID: mealie
+              OIDC_PROVIDER_NAME: Authelia
+              OIDC_ADMIN_GROUP: admin
+              OIDC_REMEMBER_ME: "true"
+            envFrom:
+              - secretRef:
+                  name: mealie-secret
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: &httpGet
+                    path: /api/app/about
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 60
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: *httpGet
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: *httpGet
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+            resources:
+              requests:
+                cpu: 25m
+                memory: 384Mi
+              limits:
+                memory: 1Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+    service:
+      app:
+        controller: mealie
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/enabled: "true"
+        hostnames:
+          - "mealie.petrovic.network"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+    persistence:
+      data:
+        existingClaim: *app
+        globalMounts:
+          - path: /app/data
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

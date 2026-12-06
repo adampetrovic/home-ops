@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: mealie
+spec:
+  cluster:
+    name: postgres
+  name: mealie
+  owner: mealie
+  ensure: present
+  databaseReclaimPolicy: retain
+  # Mealie uses pg_trgm for fuzzy recipe search when it exists; CNPG creates it
+  # as superuser so the owner role doesn't have to.
+  extensions:
+    - name: pg_trgm
+      ensure: present
