@@ -64,6 +64,13 @@ spec:
               OIDC_PROVIDER_NAME: Authelia
               OIDC_ADMIN_GROUP: admin
               OIDC_REMEMBER_ME: "true"
+              # Cluster mail relay (maddy); STARTTLS with the smtp.petrovic.network
+              # certificate, no login.
+              SMTP_HOST: smtp.petrovic.network
+              SMTP_PORT: "25"
+              SMTP_AUTH_STRATEGY: TLS
+              SMTP_FROM_NAME: Mealie
+              SMTP_FROM_EMAIL: mealie@petrovic.network
             envFrom:
               - secretRef:
                   name: mealie-secret
