@@ -37,6 +37,14 @@ spec:
               REDIS_URL: redis://dragonfly.database.svc.cluster.local:6379
               CORS_ORIGIN: "*"
               LOG_LEVEL: info
+              OIDC_ISSUER_URL: https://auth.petrovic.network
+              OIDC_CLIENT_ID: tracearr
+              OIDC_PROVIDER_NAME: Authelia
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: tracearr-secret
+                    key: OIDC_CLIENT_SECRET
               DATABASE_URL:
                 valueFrom:
                   secretKeyRef:
