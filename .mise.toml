@@ -1,8 +1,8 @@
 [tools]
 # Kubernetes
 kubectl = "1.37.3"
-helm = "4.3.2"
-helmfile = "1.8.6"
+helm = "4.3.3"
+helmfile = "1.8.7"
 kustomize = "5.8.3"
 flux2 = "2.10.1"
 "aqua:home-operations/flate" = "0.8.0"
