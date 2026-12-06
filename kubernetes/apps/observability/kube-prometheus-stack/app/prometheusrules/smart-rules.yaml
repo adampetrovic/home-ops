@@ -108,8 +108,19 @@ spec:
         - alert: SmartctlDeviceTemperatureHigh
           annotations:
             description: Device {{ $labels.device }} on {{ $labels.instance }} has remained at {{ printf "%.0f" $value }}°C for 10 minutes.
-            summary: A storage device is running hotter than 60°C.
-          expr: smartctl_device_temperature{job=~"(talos|unas)-smart", temperature_type="current"} > 60
+            summary: A storage device is running within 10°C of its throttle point, or hotter than 60°C if it reports none.
+          expr: |
+            (
+              smartctl_device_temperature{job=~"(talos|unas)-smart", temperature_type="current"}
+              > ignoring (temperature_type)
+              ((smartctl_device_temperature{job=~"(talos|unas)-smart", temperature_type="op_limit_max"} > 0) - 10)
+            )
+            or
+            (
+              smartctl_device_temperature{job=~"(talos|unas)-smart", temperature_type="current"} > 60
+              unless ignoring (temperature_type)
+              (smartctl_device_temperature{job=~"(talos|unas)-smart", temperature_type="op_limit_max"} > 0)
+            )
           for: 10m
           labels:
             severity: warning
