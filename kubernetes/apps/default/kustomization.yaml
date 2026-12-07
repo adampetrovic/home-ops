@@ -19,3 +19,4 @@ resources:
   - ./paperless-ngx/ks.yaml
   - ./readeck/ks.yaml
   - ./sparkyfitness/ks.yaml
+  - ./vaultwarden/ks.yaml
