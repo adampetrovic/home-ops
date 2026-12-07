@@ -158,7 +158,6 @@ The platform hosts **70+ applications** across multiple categories:
 - **[InfluxDB](https://influxdata.com)** - Time-series database
 - **[UnPoller](https://github.com/unpoller/unpoller)** - UniFi metrics collection
 - **[Gatus](https://github.com/TwiN/gatus)** - Service health checks and status page
-- **[Kubetail](https://github.com/kubetail-org/kubetail)** - Real-time Kubernetes log viewer
 - **[Blackbox Exporter](https://github.com/prometheus/blackbox_exporter)** - Endpoint probing over HTTP, TCP and ICMP
 - **[smartctl Exporter](https://github.com/prometheus-community/smartctl_exporter)** - Disk SMART health metrics
 - **[Silence Operator](https://github.com/giantswarm/silence-operator)** - Alertmanager silence management
