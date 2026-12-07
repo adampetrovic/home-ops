@@ -26,6 +26,5 @@ resources:
   - ./sabnzbd/ks.yaml
   - ./shelfmark/ks.yaml
   - ./sonarr/ks.yaml
-  - ./tautulli/ks.yaml
   - ./tracearr/ks.yaml
   - ./unpackerr/ks.yaml

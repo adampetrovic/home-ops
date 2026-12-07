@@ -107,7 +107,6 @@ The platform hosts **70+ applications** across multiple categories:
 - **[SABnzbd](https://sabnzbd.org)** - Usenet downloader
 - **[qBittorrent](https://qbittorrent.org)** - BitTorrent client
 - **[Jellyseerr](https://jellyseerr.dev)** - Media request management
-- **[Tautulli](https://tautulli.com)** - Plex analytics and monitoring
 - **[Tracearr](https://github.com/connorgallopo/tracearr)** - Plex stream tracking and account-sharing detection
 - **[Maintainerr](https://github.com/maintainerr/maintainerr)** - Rule-based cleanup of unwatched Plex media
 - **[Cleanrr](https://github.com/zariel/cleanrr)** - Radarr and Sonarr library cleanup
