@@ -5,6 +5,7 @@ kind: Cluster
 metadata:
   name: vaultwarden-postgres
   annotations:
+    cnpg.io/skipEmptyWalArchiveCheck: "enabled"
     kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   instances: 2
@@ -19,15 +20,9 @@ spec:
     parameters:
       wal_compression: lz4
       archive_timeout: 30min
-  # No backup exists yet, so the first creation uses initdb. Switch to
-  # bootstrap.recovery, with the skipEmptyWalArchiveCheck annotation, once the
-  # first backup completes.
   bootstrap:
-    initdb:
-      database: vaultwarden
-      owner: vaultwarden
-      secret:
-        name: vaultwarden-db-credentials
+    recovery:
+      source: source
   enablePDB: true
   resources:
     requests:
@@ -38,6 +33,11 @@ spec:
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
-      parameters:
+      parameters: &parameters
         barmanObjectName: vaultwarden-garage
         serverName: vaultwarden-postgres
+  externalClusters:
+    - name: source
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters: *parameters

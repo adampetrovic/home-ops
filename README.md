@@ -128,7 +128,6 @@ The platform hosts **70+ applications** across multiple categories:
 - **[Homebox](https://github.com/sysadminsmedia/homebox)** - Home inventory management
 - **[Readeck](https://readeck.org)** - Read-it-later and bookmark archive
 - **[Hister](https://github.com/asciimoo/hister)** - Searchable index of browsing history
-- **[Vaultwarden](https://github.com/dani-garcia/vaultwarden)** - Bitwarden-compatible password manager
 
 ### 🗄️ Database & Storage
 - **[CloudNative-PG](https://cloudnative-pg.io)** - PostgreSQL operator
@@ -139,6 +138,7 @@ The platform hosts **70+ applications** across multiple categories:
 ### 🔐 Security & Authentication
 - **[Authelia](https://authelia.com)** - Authentication and authorization server
 - **[LLDAP](https://github.com/lldap/lldap)** - Lightweight LDAP implementation
+- **[Vaultwarden](https://github.com/dani-garcia/vaultwarden)** - Bitwarden-compatible password manager
 - **[External Secrets](https://external-secrets.io)** - Secrets management with 1Password
 - **[cert-manager](https://cert-manager.io)** - Automatic TLS certificate management
 

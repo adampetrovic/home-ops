@@ -32,6 +32,7 @@ spec:
       - network
       - observability
       - projects
+      - security
       - storage
   identityDefaults:
     cluster: home-kubernetes
@@ -91,6 +92,7 @@ spec:
       - network
       - observability
       - projects
+      - security
       - storage
   identityDefaults:
     cluster: home-kubernetes
