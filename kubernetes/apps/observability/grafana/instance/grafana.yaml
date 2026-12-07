@@ -64,8 +64,6 @@ spec:
           containers:
             - name: grafana
               env:
-                - name: GF_INSTALL_PLUGINS
-                  value: grafana-clock-panel
                 - name: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
                   valueFrom:
                     secretKeyRef:

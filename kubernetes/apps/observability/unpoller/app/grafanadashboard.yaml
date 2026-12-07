@@ -44,6 +44,9 @@ spec:
   datasources:
     - datasourceName: Prometheus
       inputName: DS_PROMETHEUS
+  plugins:
+    - name: grafana-clock-panel
+      version: 3.2.5
   # renovate: depName="UniFi-Poller: UAP Insights - Prometheus"
   url: https://raw.githubusercontent.com/unpoller/dashboards/master/v2.0.0/UniFi-Poller_%20UAP%20Insights%20-%20Prometheus.json
 ---
