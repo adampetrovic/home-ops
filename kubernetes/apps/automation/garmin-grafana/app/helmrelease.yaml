@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: ghcr.io/arpanghosh8453/garmin-fetch-data
-              tag: latest@sha256:b306a66f2a18fc46c1f3aac32e4be4a02430d859972d014e01cb5a5d3f9b8017
+              tag: latest@sha256:b20ef39b6f0d80b2f0368cc9a09ca30921dddc76e8ba8c8aab76dc6271a6e0f0
             env:
               TZ: "Australia/Sydney"
               INFLUXDB_VERSION: "1"
