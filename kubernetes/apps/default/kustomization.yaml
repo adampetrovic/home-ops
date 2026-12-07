@@ -12,7 +12,6 @@ resources:
   - ./atuin/ks.yaml
   - ./babybuddy/ks.yaml
   - ./hister/ks.yaml
-  - ./homebox/ks.yaml
   - ./mealie/ks.yaml
   - ./memos/ks.yaml
   - ./miniflux/ks.yaml

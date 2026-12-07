@@ -125,13 +125,11 @@ The platform hosts **70+ applications** across multiple categories:
 - **[Paperless-NGX](https://paperless-ngx.readthedocs.io)** - Document management system
 - **[Baby Buddy](https://github.com/babybuddy/babybuddy)** - Baby care tracking
 - **[Actual Budget](https://actualbudget.org)** - Local-first personal budgeting
-- **[Homebox](https://github.com/sysadminsmedia/homebox)** - Home inventory management
 - **[Readeck](https://readeck.org)** - Read-it-later and bookmark archive
 - **[Hister](https://github.com/asciimoo/hister)** - Searchable index of browsing history
 
 ### 🗄️ Database & Storage
 - **[CloudNative-PG](https://cloudnative-pg.io)** - PostgreSQL operator
-- **[PgAdmin](https://pgadmin.org)** - PostgreSQL administration
 - **[Dragonfly](https://www.dragonflydb.io/)** - In-memory data store, drop-in Redis replacement
 - **[Garage](https://garagehq.deuxfleurs.fr)** - Distributed S3-compatible object storage
 
