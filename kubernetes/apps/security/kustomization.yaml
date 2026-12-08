@@ -6,8 +6,6 @@ namespace: security
 components:
   - ../../components/common
   - ../../components/app-template
-  - ../../components/kopiur/secret
 resources:
   - ./authelia/ks.yaml
   - ./lldap/ks.yaml
-  - ./vaultwarden/ks.yaml
