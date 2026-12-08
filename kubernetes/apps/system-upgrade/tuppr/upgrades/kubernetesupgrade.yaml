@@ -36,6 +36,5 @@ spec:
         has(status.ceph) && status.ceph.health != 'HEALTH_ERR' &&
         (!has(status.ceph.details) || !status.ceph.details.exists(k, k in [
           'MON_DOWN', 'OSD_DOWN', 'OSD_HOST_DOWN',
-          'PG_AVAILABILITY', 'PG_DEGRADED', 'PG_DAMAGED', 'OBJECT_UNFOUND',
-          'FS_DEGRADED', 'MDS_ALL_DOWN', 'MDS_INSUFFICIENT_STANDBY'
+          'PG_AVAILABILITY', 'PG_DEGRADED', 'PG_DAMAGED', 'OBJECT_UNFOUND'
         ]))

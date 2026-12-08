@@ -194,7 +194,7 @@ echo "${LEADER} is down"
 ### Why shutdown can hang
 
 This cluster is **converged** — every node is both a Ceph OSD (serving storage) and a Ceph
-client (mounting RBD/CephFS PVCs on behalf of pods). During shutdown, Talos runs the
+client (mounting RBD PVCs on behalf of pods). During shutdown, Talos runs the
 `unmountPodMounts` task to unmount all pod volumes before halting. When nodes shut down in
 sequence, the Ceph daemons on the earlier nodes go away, and the kernel's Ceph client on the
 later nodes hangs trying to contact the now-dead monitors/OSDs to cleanly close those

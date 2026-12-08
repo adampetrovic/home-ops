@@ -17,7 +17,7 @@ The run then moves through these phases. `kubectl get talosupgrade talos -w` sho
 2. **Initial health check.** Every `healthChecks` entry must pass, along with Tuppr's built-in gate: all nodes Ready, Talos `MachineStatus` running, one healthy etcd member per control-plane node.
 3. **Pre-hooks.** `suspend-backups` suspends every Kopiur `SnapshotSchedule`, so no backup starts on a node that is about to drain and the health checks between nodes don't wait on new snapshots.
 4. **Per node, in turn.** The node running the Tuppr leader goes first, then the rest in name order.
-   - Health checks run again. Kopiur snapshots already in flight finish, and every CNPG cluster must have all instances ready. Ceph must have no monitor or OSD down and no degraded, unavailable or damaged PGs, and CephFS must have a standby MDS. Other Ceph warnings, such as a crash report, don't block.
+   - Health checks run again. Kopiur snapshots already in flight finish, and every CNPG cluster must have all instances ready. Ceph must have no monitor or OSD down and no degraded, unavailable or damaged PGs. Other Ceph warnings, such as a crash report, don't block.
    - Tuppr cordons and drains the node, respecting PDBs. Its drain has a fixed 10 minute timeout. On timeout it uncordons and retries a minute later. Envoy pods hold the drain for up to 60 seconds while long-lived connections close.
    - If the node hosts a CNPG primary, the CNPG PDB blocks its eviction until CNPG has switched the primary over to a replica on another node.
    - Rook sees its OSDs going down and sets `noout` for that host for up to 30 minutes, so Ceph does not start rebalancing.

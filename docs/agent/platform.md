@@ -30,7 +30,6 @@ scripts/                     # Helper scripts
 ## Storage
 
 - Rook-Ceph `ceph-block` is the default StorageClass for most RWO volumes.
-- Rook-CephFS is used for RWX volumes.
 - OpenEBS `openebs-hostpath` provides local high-performance volumes for workloads that need node-local scratch space.
 - NFS on the UNAS Pro (`nas.petrovic.network`) is used for media storage and the Kopiur NFS repository at `/var/nfs/shared/kopiur`.
 - Kopiur protects application PVCs with a dual-repository strategy:
