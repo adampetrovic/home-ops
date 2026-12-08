@@ -138,7 +138,6 @@ The platform hosts **70+ applications** across multiple categories:
 ### 🔐 Security & Authentication
 - **[Authelia](https://authelia.com)** - Authentication and authorization server
 - **[LLDAP](https://github.com/lldap/lldap)** - Lightweight LDAP implementation
-- **[Vaultwarden](https://github.com/dani-garcia/vaultwarden)** - Bitwarden-compatible password manager
 - **[External Secrets](https://external-secrets.io)** - Secrets management with 1Password
 - **[cert-manager](https://cert-manager.io)** - Automatic TLS certificate management
 
