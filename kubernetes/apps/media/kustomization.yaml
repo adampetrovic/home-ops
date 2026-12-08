@@ -12,6 +12,7 @@ resources:
   - ./bookorbit/ks.yaml
   - ./cleanrr/ks.yaml
   - ./immich/ks.yaml
+  - ./immich-kiosk/ks.yaml
   - ./jellyseerr/ks.yaml
   - ./lidarr/ks.yaml
   - ./maintainerr/ks.yaml
