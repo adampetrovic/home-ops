@@ -41,6 +41,9 @@ spec:
               ACTUAL_UPLOAD_FILE_SYNC_SIZE_LIMIT_MB: "500"
               ACTUAL_UPLOAD_SYNC_ENCRYPTED_FILE_SYNC_SIZE_LIMIT_MB: "500"
               ACTUAL_UPLOAD_FILE_SIZE_LIMIT_MB: "500"
+              ACTUAL_LOGIN_METHOD: openid
+              ACTUAL_ALLOWED_LOGIN_METHODS: openid
+              ACTUAL_OPENID_ENFORCE: "true"
               ACTUAL_OPENID_DISCOVERY_URL: "https://auth.petrovic.network/.well-known/openid-configuration"
               ACTUAL_OPENID_CLIENT_ID: actual-budget
               ACTUAL_OPENID_SERVER_HOSTNAME: "https://actual.petrovic.network"

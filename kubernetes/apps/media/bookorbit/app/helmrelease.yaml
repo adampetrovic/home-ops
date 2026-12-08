@@ -47,7 +47,7 @@ spec:
               CHOKIDAR_INTERVAL: "5000"
               NODE_MAX_OLD_SPACE_SIZE: auto
               OIDC_ALLOW_LOCAL_ISSUERS: "true"
-              DISABLE_LOCAL_AUTH: "false"
+              DISABLE_LOCAL_AUTH: "true"
             envFrom:
               - secretRef:
                   name: bookorbit-secret

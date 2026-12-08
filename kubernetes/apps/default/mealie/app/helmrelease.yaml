@@ -57,8 +57,8 @@ spec:
               # Phones stay signed in for 30 days.
               TOKEN_TIME: "720"
               # Authelia login; anyone with an Authelia account gets a Mealie user on first
-              # sign-in, and LLDAP's admin group becomes Mealie admins. Password login stays
-              # available for accounts created inside Mealie.
+              # sign-in, and LLDAP's admin group becomes Mealie admins.
+              ALLOW_PASSWORD_LOGIN: "false"
               OIDC_AUTH_ENABLED: "true"
               OIDC_SIGNUP_ENABLED: "true"
               OIDC_CONFIGURATION_URL: https://auth.petrovic.network/.well-known/openid-configuration
