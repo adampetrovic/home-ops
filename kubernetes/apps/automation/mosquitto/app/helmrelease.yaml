@@ -26,15 +26,6 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:
-          00-migrate-data:
-            image:
-              repository: public.ecr.aws/docker/library/eclipse-mosquitto
-              tag: 2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
-            command: ["/bin/sh", "-c"]
-            args:
-              - >-
-                if [ ! -e /mosquitto/data/mosquitto.db ] && [ -e /old/mosquitto.db ];
-                then cp -p /old/mosquitto.db /mosquitto/data/mosquitto.db; fi
           01-init-config:
             image:
               repository: public.ecr.aws/docker/library/eclipse-mosquitto
@@ -122,11 +113,3 @@ spec:
         retain: true
         globalMounts:
           - path: /mosquitto/data
-      old-data:
-        enabled: true
-        existingClaim: mosquitto-cephfs
-        advancedMounts:
-          mosquitto:
-            00-migrate-data:
-              - path: /old
-                readOnly: true
