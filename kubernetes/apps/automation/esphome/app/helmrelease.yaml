@@ -39,7 +39,7 @@ spec:
           codeserver:
             image:
               repository: ghcr.io/coder/code-server
-              tag: 4.146.0-39@sha256:9804ebcf34f4d9df14159ec2f3c904abff8530e69471ab1444289685f39d71c0
+              tag: 4.149.1-39@sha256:2f185927fdd62d47a6ac3c8e9a586e384bbe2680807c032e4f1ff7bdef84d740
             env:
               TZ: "Australia/Sydney"
               GIT_AUTHOR_NAME: "Adam Petrovic"
