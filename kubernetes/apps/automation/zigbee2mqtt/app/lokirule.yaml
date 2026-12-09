@@ -26,7 +26,7 @@ groups:
         for: 2m
         annotations:
           summary: >-
-            {{ $labels.app }} Zigbee coordinator radio is timing out — Home Assistant will power-cycle the Tube ZB PoE adapter
+            {{ $labels.app }} Zigbee coordinator radio is timing out — power cycle the Tube ZB PoE adapter
           description: >-
             Zigbee2MQTT logged repeated SRSP adapter/radio timeouts. This usually means the TCP adapter is reachable but the coordinator radio is wedged.
         labels:
