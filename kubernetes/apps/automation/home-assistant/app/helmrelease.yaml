@@ -34,6 +34,8 @@ spec:
               TZ: "Australia/Sydney"
               POSTGRES_HOST: postgres-rw.database.svc.cluster.local
               POSTGRES_DB: homeassistant
+              UV_NO_PROJECT: "1"
+              UV_NO_MANAGED_PYTHON: "1"
             envFrom:
               - secretRef:
                   name: home-assistant-secret
