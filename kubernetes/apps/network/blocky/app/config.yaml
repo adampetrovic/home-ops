@@ -61,6 +61,9 @@ caching:
   minTime: 5m
   maxTime: 1h
   prefetching: true
+redis:
+  address: dragonfly.database.svc.cluster.local:6379
+  required: false
 ports:
   dns: 53
   tls: 853
