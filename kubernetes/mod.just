@@ -5,6 +5,27 @@ set script-interpreter := ['bash', '-euo', 'pipefail']
 set shell := ['bash', '-euo', 'pipefail', '-c']
 
 repo_root := source_directory() + '/..'
+kubernetes_api_endpoint := '10.0.80.99'
+
+[doc('Add the Authelia OIDC context to the default kubeconfig and make it current')]
+kubeconfig:
+    command -v kubelogin >/dev/null
+    ca="$(op read op://k8s/talsecret/CERTS_K8S_CRT | base64 -d | base64 | tr -d '\n')"
+    kubectl config set-cluster home-ops --server=https://{{ kubernetes_api_endpoint }}:6443
+    kubectl config set clusters.home-ops.certificate-authority-data "${ca}"
+    kubectl config set-credentials oidc@home-ops \
+        --exec-api-version=client.authentication.k8s.io/v1 \
+        --exec-interactive-mode=IfAvailable \
+        --exec-command=kubelogin \
+        --exec-arg=get-token \
+        --exec-arg=--oidc-issuer-url=https://auth.petrovic.network \
+        --exec-arg=--oidc-client-id=kubernetes \
+        --exec-arg=--oidc-pkce-method=S256 \
+        --exec-arg=--oidc-extra-scope=profile \
+        --exec-arg=--oidc-extra-scope=groups \
+        --exec-arg=--oidc-extra-scope=offline_access
+    kubectl config set-context home-ops --cluster=home-ops --user=oidc@home-ops
+    kubectl config use-context home-ops
 
 [doc('Delete Failed (including evicted) and Succeeded pods')]
 delete-failed-pods:

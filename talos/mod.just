@@ -105,11 +105,14 @@ upgrade node rollout="false":
 upgrade-check:
     "{{ scripts_dir }}/upgrade-check.sh"
 
-[doc('Fetch kubeconfig from a Talos node')]
+[doc('Fetch a break-glass cluster-admin kubeconfig into the gitignored repo-root kubeconfig')]
 fetch-kubeconfig node=bootstrap_controller:
     talosctl config info >/dev/null 2>&1
     node_address="$({{ scripts_dir }}/node-address.sh "{{ node }}")"
-    talosctl --endpoints "${node_address}" --nodes "${node_address}" kubeconfig --force
+    output="{{ source_directory() }}/../kubeconfig"
+    talosctl --endpoints "${node_address}" --nodes "${node_address}" kubeconfig --force "${output}"
+    chmod 0600 "${output}"
+    printf 'Use with: export KUBECONFIG=%s\nDelete it when done; the certificate stays valid for a year.\n' "$(realpath "${output}")"
 
 [doc('Bootstrap etcd from a rendered control-plane node')]
 bootstrap node=bootstrap_controller:

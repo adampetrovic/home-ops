@@ -27,6 +27,14 @@ scripts/                     # Helper scripts
 .justfile                   # Root just recipes and module definitions
 ```
 
+## Cluster Access
+
+- The day-to-day kubectl context is `home-ops`. It signs in through Authelia OIDC with `kubelogin` (public client `kubernetes`, PKCE). `just kube kubeconfig` writes it, taking the cluster CA from 1Password.
+- The API server trusts `https://auth.petrovic.network` through the `jwt` entry in `KubeAuthenticationConfig` (`talos/controlplane.yaml.j2`). Users map to `oidc:<username>` and LLDAP groups map to `oidc:<group>`. `kube-system/oidc-rbac` binds `oidc:admin` to `cluster-admin`.
+- Tokens refresh silently for up to 12 hours of inactivity. After that, kubectl opens a browser sign-in and the command waits until it completes, including commands run by agents.
+- Break-glass access does not depend on Kubernetes or Authelia: `just talos talosconfig` renders talosconfig from 1Password, then `just talos fetch-kubeconfig` writes a cluster-admin client certificate to the gitignored repo-root `kubeconfig`. Use it with `KUBECONFIG=./kubeconfig` and delete the file afterwards. The certificate cannot be revoked and stays valid for a year.
+- Bootstrap uses the same repo-root `kubeconfig`. Run `just kube kubeconfig` once Authelia is serving.
+
 ## Storage
 
 - Rook-Ceph `ceph-block` is the default StorageClass for most RWO volumes.
