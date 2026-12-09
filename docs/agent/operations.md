@@ -29,12 +29,13 @@ just talos dry-run-all
 just talos apply-node k8s-node-1
 just talos upgrade-check
 just talos upgrade k8s-node-4  # break-glass only, see docs/UPGRADE.md
-just talos fetch-kubeconfig
+just talos fetch-kubeconfig  # break-glass cluster-admin kubeconfig, see "Cluster Access" in docs/agent/platform.md
 ```
 
 Kubernetes:
 
 ```bash
+just kube kubeconfig   # add the Authelia OIDC context home-ops to the default kubeconfig
 just kube delete-failed-pods
 just kube validate   # yamllint (kube lint) + kustomize build of every Flux Kustomization path (kube build) + kube test
 just kube test       # flate renders every Kustomization and HelmRelease offline and fails on a render error

@@ -283,7 +283,8 @@ just talos render-config k8s-node-1      # Render native Talos config to stdout
 just talos validate-all                  # Validate all rendered Talos configs
 just talos dry-run-all                   # Dry-run apply all node configs
 just talos apply-node k8s-node-1         # Apply a reviewed config change
-just talos fetch-kubeconfig              # Generate kubeconfig
+just kube kubeconfig                     # Add the Authelia OIDC kubectl context
+just talos fetch-kubeconfig              # Break-glass cluster-admin kubeconfig
 just talos upgrade k8s-node-4            # Break-glass Talos OS upgrade on one node
 just talos nuke destroy-cluster          # Reset nodes to maintenance mode (DESTRUCTIVE!)
 
