@@ -3,12 +3,6 @@
   // Hints for images whose labels give Renovate no source, the wrong one, or no usable changelog.
   packageRules: [
     {
-      description: "Use upstream release notes for code-server",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["ghcr.io/coder/code-server"],
-      sourceUrl: "https://github.com/coder/code-server",
-    },
-    {
       description: "Use upstream release notes for Baby Buddy",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/linuxserver/babybuddy"],

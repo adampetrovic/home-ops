@@ -6,8 +6,8 @@ metadata:
   name: esphome
 spec:
   description: >-
-    The ESPHome dashboard and its code-server run without auth and rely on
-    Authelia at the gateway, so only the internal gateway may reach them.
+    The ESPHome dashboard runs without auth and relies on Authelia at the
+    gateway, so only the internal gateway may reach it.
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: esphome
@@ -20,6 +20,4 @@ spec:
       toPorts:
         - ports:
             - port: "6052"
-              protocol: TCP
-            - port: "8080"
               protocol: TCP
