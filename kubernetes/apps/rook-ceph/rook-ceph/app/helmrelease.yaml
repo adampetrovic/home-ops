@@ -28,7 +28,7 @@ spec:
     # the mgr sidecar and OSD prepare jobs.
     image:
       repository: mirror.gcr.io/rook/ceph
-      tag: v1.21.3@sha256:3956e9b95a3c1803e5ae5db12d28b61f937faba753fcc50c3d068e08a1f0ecbe
+      tag: v1.21.4@sha256:d31dd93b3a2d5c8132398b7f946fb9e9b5683d7e5bd72335ee6eb28dd9e6e3a4
     monitoring:
       enabled: true
     resources:
