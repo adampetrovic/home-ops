@@ -26,7 +26,7 @@ spec:
       envoyGateway:
         image:
           repository: mirror.gcr.io/envoyproxy/gateway
-          tag: v1.10.0@sha256:c2243d43518bed91d3ed8c2db849a4b7a14ac9b96eb019f2ab104bb1ca8572b1
+          tag: v1.10.1@sha256:2a44052a88f02ae07e693543b19f88a8b800e6487433b9ec63d3eefff05cf9fd
     config:
       envoyGateway:
         extensionApis:
