@@ -17,6 +17,9 @@
   dependencyDashboard: {
     title: "Renovate Dashboard 🤖",
   },
+  // most registries here report no release date, so the wait runs from the branch commit: a branch without a PR has no checks and stays pending
+  prCreation: "not-pending",
+  prNotPendingHours: 48,
   packageRules: [
     {
       description: "Hold Prowlarr below 3.0: the .NET 10 build segfaults in musl (Prowlarr/Prowlarr#2884)",
@@ -67,6 +70,14 @@
   ignorePaths: [
     "**/resources/**",
   ],
+  "github-actions": {
+    minimumReleaseAge: "2 days",
+    prCreation: "immediate",
+  },
+  mise: {
+    minimumReleaseAge: "2 days",
+    prCreation: "immediate",
+  },
   flux: {
     managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml$/"]
   },

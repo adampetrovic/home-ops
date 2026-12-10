@@ -75,6 +75,17 @@ spec:
 - Semantic commits are enforced, for example `feat(container)!:`, `fix(helm):`, `chore(container):`.
 - flate is pinned in three places: the action in `.github/workflows/flate.yaml`, `.mise.toml` and the `tools` of `.kritika.yaml`. The `flate` group in `.renovate/groups.json5` updates them in one pull request, which never auto-merges.
 
+### Release-age wait
+
+Renovate opens a pull request only once a release is at least 48 hours old.
+
+- GHCR, Quay, `registry.k8s.io` and most other registries here report no release date. So by default Renovate pushes the branch when it first sees an update and opens the pull request 48 hours after the branch's last commit (`prCreation: "not-pending"` and `prNotPendingHours` in `.renovaterc.json5`). A newer release or a rebase restarts the wait.
+- That wait holds only while a Renovate branch without a pull request has no checks. Don't add a workflow that runs on pushes to `renovate/**` branches: the pull request would open as soon as its checks finish.
+- GitHub Actions and mise tools come from GitHub, which reports release dates, so they use `minimumReleaseAge` and get a pull request as soon as the release is old enough.
+- A rule that sets `minimumReleaseAge` must also set `prCreation: "immediate"`, or its pull request never opens.
+- `kube-prometheus-stack` is exempt. Its weekly schedule and the wait can't combine, because the chart releases almost daily and each release restarts the wait.
+- Waiting updates are listed under "Pending Status Checks" on the Dependency Dashboard. Tick one to open its pull request straight away.
+
 ### Auto-merge
 
 Renovate auto-merges only the updates `.renovate/autoMerge.json5` names: GitHub Actions (patch, minor and digest, after a release-age wait), `kube-prometheus-stack` patch and minor updates (raised weekly, before 6am on Monday), digest updates of `home-operations` images, and Grafana dashboard revisions (`.renovate/grafanaDashboards.json5`). The operator merges everything else.

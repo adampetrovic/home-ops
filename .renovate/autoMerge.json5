@@ -21,6 +21,8 @@
       matchPackageNames: ["/kube-prometheus-stack/"],
       automerge: true,
       schedule: ["before 6am on Monday"],
+      // exempt from the 48-hour wait: it restarts on every release and can only end inside the schedule
+      prCreation: "immediate",
     },
     {
       description: "Auto-merge GitHub Actions",
@@ -35,7 +37,7 @@
       matchPackageNames: ["/^actions\\//"],
       matchUpdateTypes: ["minor", "patch", "digest"],
       automerge: true,
-      minimumReleaseAge: "1 minute",
+      minimumReleaseAge: "2 days",
     },
   ],
 }

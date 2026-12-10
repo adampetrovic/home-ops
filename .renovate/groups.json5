@@ -39,6 +39,7 @@
       automerge: false,
       // the workflow's action waits this long under the GitHub Actions rule; the other two wait with it
       minimumReleaseAge: "3 days",
+      prCreation: "immediate",
       group: {
         commitMessageTopic: "{{{groupName}}} group",
       },
@@ -67,8 +68,6 @@
       groupName: "TeslaMate",
       matchDatasources: ["docker", "github-releases"],
       matchPackageNames: ["/(^|/)teslamate(-org)?/teslamate$/"],
-      // the GitHub release usually lands before the Docker image; wait so both ship in one branch
-      minimumReleaseAge: "1 day",
       separateMinorPatch: true,
       group: {
         commitMessageTopic: "{{{groupName}}} group",
