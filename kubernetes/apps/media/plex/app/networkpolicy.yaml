@@ -6,8 +6,7 @@ metadata:
   name: plex
 spec:
   description: >-
-    Allow Plex's Vector sidecar to push logs to Loki, and nothing else on Loki,
-    and allow Plex Live TV to reach the HDHomeRun tuner.
+    Allow Plex's Vector sidecar to push logs to Loki, and nothing else on Loki.
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: plex
@@ -26,12 +25,3 @@ spec:
             http:
               - method: "^POST$"
                 path: "^/loki/api/v1/push$"
-    # HDHomeRun tuner
-    - toCIDR:
-        - 10.0.22.2/32
-      toPorts:
-        - ports:
-            - port: "80"
-              protocol: TCP
-            - port: "5004"
-              protocol: TCP
