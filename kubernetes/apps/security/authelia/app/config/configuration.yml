@@ -155,7 +155,7 @@ identity_providers:
         scopes: ["openid", "profile", "groups", "email"]
         grant_types: ["authorization_code"]
         response_types: ["code"]
-        redirect_uris: ["https://sparkyfitness.{{ env `SECRET_PUBLIC_DOMAIN` }}/api/auth/sso/callback/authelia"]
+        redirect_uris: ["https://sparkyfitness.petrovic.network/api/auth/sso/callback/authelia"]
         userinfo_signed_response_alg: none
         token_endpoint_auth_method: "client_secret_post"
       - client_id: memos

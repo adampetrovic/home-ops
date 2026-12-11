@@ -45,7 +45,7 @@ spec:
             env:
               TZ: Australia/Sydney
               NGINX_LISTEN_PORT: &port 8080
-              SPARKY_FITNESS_FRONTEND_URL: &url https://sparkyfitness.${SECRET_PUBLIC_DOMAIN}
+              SPARKY_FITNESS_FRONTEND_URL: &url https://sparkyfitness.petrovic.network
               SPARKY_FITNESS_SERVER_HOST: 127.0.0.1
               SPARKY_FITNESS_SERVER_PORT: &serverPort 3010
             probes:
@@ -153,9 +153,9 @@ spec:
         annotations:
           gatus.home-operations.com/enabled: "true"
         hostnames:
-          - "sparkyfitness.${SECRET_PUBLIC_DOMAIN}"
+          - "sparkyfitness.petrovic.network"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
     persistence:
       data:
