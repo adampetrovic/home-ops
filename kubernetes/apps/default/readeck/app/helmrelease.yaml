@@ -68,6 +68,7 @@ spec:
                 memory: 1Gi
             securityContext:
               allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
               capabilities:
                 drop:
                   - ALL
@@ -91,3 +92,7 @@ spec:
         existingClaim: *app
         globalMounts:
           - path: /readeck
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
