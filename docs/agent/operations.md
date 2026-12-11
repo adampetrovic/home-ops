@@ -76,8 +76,7 @@ Key checks:
 
 - `Flate - Test` renders every Kustomization and HelmRelease with `flate test` and fails on a render error.
 - `Flate - Diff` renders the diff against the pull request's base, and `Flate - Comment` posts it on the pull request.
-- `Bootstrap - Helmfile Parity` checks that the bootstrap Helmfile matches the charts Flux deploys.
-- `Flux Local - Success` is the status the `main` ruleset requires. It passes when the test, diff and parity jobs pass or are skipped.
+- `Flux Local - Success` is the status the `main` ruleset requires. It passes when the test and diff jobs pass or are skipped.
 
 Optional status check:
 
