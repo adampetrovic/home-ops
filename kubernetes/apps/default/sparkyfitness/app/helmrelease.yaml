@@ -19,7 +19,6 @@ spec:
       retries: 3
   values:
     defaultPodOptions:
-      runtimeClassName: gvisor
       automountServiceAccountToken: false
       labels:
         policy.petrovic.network/public-app: "true"
