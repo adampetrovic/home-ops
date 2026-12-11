@@ -5,21 +5,21 @@ description: Review and roll out the open Renovate PRs, starting from Kritika's 
 
 # Renovate Merge
 
-Kritika reviews every Renovate PR and approves an update when its review is clean. Its approval is advice and merges nothing. Renovate merges only the few update types on its auto-merge list (`.renovate/autoMerge.json5`); the operator merges the rest. This skill handles those: the updates Kritika approved, the ones it held, the ones it could not review, and the health of the cluster after merges that happened on their own.
+Kritika reviews every Renovate PR and approves an update when its review is clean. Its approval is advice and merges nothing. Renovate merges nothing; the operator merges every update. This skill handles those merges: the updates Kritika approved, the ones it held, the ones it could not review, and the health of the cluster after each merge.
 
 Use **codemode as the default orchestration layer**, not a series of individual tool calls. Optimize tool latency and model context without weakening safety checks.
 
 ## Read gates
 
-Read [AGENTS.md](AGENTS.md) first, then the [playbook](references/playbook.md) and [codemode recipes](references/codemode.md). Also follow repository `AGENTS.md`, `docs/agent/operations.md`, and the "Auto-merge" section of `docs/agent/secrets-standards-renovate.md`. Read component-specific skills/docs only when needed (especially Talos, Kopiur, and secrets).
+Read [AGENTS.md](AGENTS.md) first, then the [playbook](references/playbook.md) and [codemode recipes](references/codemode.md). Also follow repository `AGENTS.md`, `docs/agent/operations.md`, and the "Merging" section of `docs/agent/secrets-standards-renovate.md`. Read component-specific skills/docs only when needed (especially Talos, Kopiur, and secrets).
 
 ## Workflow
 
-1. **Discover:** one PR inventory with each PR's Kritika state: the `Kritika / Review` status on the head commit, the score and risk in Kritika's summary comment, its approval, and whether GitHub auto-merge is on (the PR is on Renovate's auto-merge list). Filter Renovate ownership in JavaScript.
-2. **Triage by Kritika state:** *auto-merge* PRs merge by themselves and stay out of the plan; *approved* PRs go in the plan with Kritika's evidence; *held* PRs (risk too high, score too low, or a policy reason) go in the plan after your own analysis; *unreviewed* PRs (no status, pending, error, skipped, or a review of an older commit) need a review before anything else.
+1. **Discover:** one PR inventory with each PR's Kritika state: the `Kritika / Review` status on the head commit, the score and risk in Kritika's summary comment, its approval, and whether GitHub auto-merge is on (no PR should have it on). Filter Renovate ownership in JavaScript.
+2. **Triage by Kritika state:** a PR with GitHub auto-merge on is reported to the operator and stays out of the plan; *approved* PRs go in the plan with Kritika's evidence; *held* PRs (risk too high, score too low, or a policy reason) go in the plan after your own analysis; *unreviewed* PRs (no status, pending, error, skipped, or a review of an older commit) need a review before anything else.
 3. **Analyse the open PRs:** start from Kritika's review: its reason, findings, and the sources it read. Do your own upstream research where the review says it did not check something, where it read no sources, and for every infrastructure or major update. Store compact evidence and PR head SHAs, not raw logs/diffs.
 4. **Plan:** group paired chart/image updates; order dependency waves. Present one table with Kritika's verdict beside your own and request rollout approval. Talos is always isolated maintenance.
-5. **Baseline:** batch read-only cluster checks, including what auto-merged recently and whether it reconciled; save issue identities and failures. Failed/unavailable checks are **unknown**, never healthy.
+5. **Baseline:** batch read-only cluster checks, including what merged recently and whether it reconciled; save issue identities and failures. Failed/unavailable checks are **unknown**, never healthy.
 6. **Merge:** only the approved wave, **one PR at a time**, pinned to its reviewed head SHA. The `main` ruleset asks only for passing statuses, so the operator's approval of the plan is the only gate: merge nothing outside it. Stop on failure or changed heads; record each success immediately.
 7. **Verify:** batch checks after each wave; verify Flux has consumed the new revision and affected workloads are ready. Stop for new issues; do not equate a fixed sleep with successful reconciliation.
 8. **Finish:** final checks, remaining Renovate inventory by Kritika state, safe local jj sync, concise result summary.

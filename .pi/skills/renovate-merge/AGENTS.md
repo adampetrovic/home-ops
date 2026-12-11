@@ -4,7 +4,7 @@ These rules are mandatory for agents using the `renovate-merge` skill in `home-o
 
 ## Kritika's review never replaces the operator's approval
 
-Kritika reviews every Renovate PR and approves the ones whose review is clean. Its approval merges nothing: every update outside Renovate's auto-merge list needs the operator.
+Kritika reviews every Renovate PR and approves the ones whose review is clean. Its approval merges nothing: every update needs the operator.
 
 - Merge a PR only after the operator approved the presented plan for that PR and head SHA. Kritika's score, risk rating, or approval is evidence for the plan, never permission.
 - Do not merge a PR whose `Kritika / Review` status is failing, pending, or missing on its head commit. Get it reviewed, or hand it to the operator.

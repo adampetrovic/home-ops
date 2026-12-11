@@ -3,7 +3,6 @@
   extends: [
     "config:recommended",
     "helpers:pinGitHubActionDigests",
-    "github>adampetrovic/home-ops//.renovate/autoMerge.json5",
     "github>adampetrovic/home-ops//.renovate/customManagers.json5",
     "github>adampetrovic/home-ops//.renovate/grafanaDashboards.json5",
     "github>adampetrovic/home-ops//.renovate/groups.json5",
@@ -26,6 +25,22 @@
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/home-operations/prowlarr"],
       allowedVersions: "<3",
+    },
+    {
+      description: "Raise kube-prometheus-stack updates weekly: the chart releases almost daily",
+      matchDatasources: ["docker"],
+      matchUpdateTypes: ["minor", "patch"],
+      matchPackageNames: ["/kube-prometheus-stack/"],
+      schedule: ["before 6am on Monday"],
+      // exempt from the 48-hour wait: it restarts on every release and can only end inside the schedule
+      prCreation: "immediate",
+    },
+    {
+      description: "Hold GitHub Actions from outside the actions organisation a day longer",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["!/^actions\\//"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+      minimumReleaseAge: "3 days",
     },
     {
       description: "Disable mise 1Password CLI updates because Renovate resolves it to a non-public GitHub repo",

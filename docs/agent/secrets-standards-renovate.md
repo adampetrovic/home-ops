@@ -73,7 +73,7 @@ spec:
 - Renovate config lives in `.renovaterc.json5` and `.renovate/`.
 - `matchPackageNames` matches a dependency's `packageName`, not the name written in Git. `registryAliases` maps `mirror.gcr.io` to `docker.io`, so rules name `mirror.gcr.io/foo/bar` as `docker.io/foo/bar`; PR titles still show the `mirror.gcr.io` name.
 - Semantic commits are enforced, for example `feat(container)!:`, `fix(helm):`, `chore(container):`.
-- flate is pinned in three places: the action in `.github/workflows/flate.yaml`, `.mise.toml` and the `tools` of `.kritika.yaml`. The `flate` group in `.renovate/groups.json5` updates them in one pull request, which never auto-merges.
+- flate is pinned in three places: the action in `.github/workflows/flate.yaml`, `.mise.toml` and the `tools` of `.kritika.yaml`. The `flate` group in `.renovate/groups.json5` updates them in one pull request.
 
 ### Release-age wait
 
@@ -86,12 +86,11 @@ Renovate opens a pull request only once a release is at least 48 hours old.
 - `kube-prometheus-stack` is exempt. Its weekly schedule and the wait can't combine, because the chart releases almost daily and each release restarts the wait.
 - Waiting updates are listed under "Pending Status Checks" on the Dependency Dashboard. Tick one to open its pull request straight away.
 
-### Auto-merge
+### Merging
 
-Renovate auto-merges only the updates `.renovate/autoMerge.json5` names: GitHub Actions (patch, minor and digest, after a release-age wait), `kube-prometheus-stack` patch and minor updates (raised weekly, before 6am on Monday), digest updates of `home-operations` images, and Grafana dashboard revisions (`.renovate/grafanaDashboards.json5`). The operator merges everything else.
+Renovate merges nothing. No rule sets `automerge`, and the operator merges every update. Don't add an `automerge` rule: the bot would then be able to change `main`, and through it the cluster, with no person involved.
 
-- The `main` ruleset requires the `Kritika / Review` and `Flux Local - Success` statuses. It requires no approval, so an auto-merge update merges as soon as both pass.
+- The `main` ruleset requires the `Kritika / Review` and `Flux Local - Success` statuses. It requires no approval.
 - Kritika reviews every pull request except forks, and approves one when its review is clean. Its approval and its risk rating are advice: they merge nothing, and the status passes whatever the score.
 - Kritika never approves a pull request that changes `.kritika.yaml` or another file that configures it.
-- To auto-merge another package, add a `packageRules` entry with `automerge: true` to `.renovate/autoMerge.json5`.
 - Kritika's review procedure for updates is the `reviewing-pull-requests` skill under `.agents/skills/`, which `.kritika.yaml` loads into every review.

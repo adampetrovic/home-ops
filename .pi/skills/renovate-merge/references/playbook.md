@@ -4,10 +4,10 @@ Use the executable patterns in [codemode.md](codemode.md). Mandatory Talos rules
 
 ## How updates reach `main`
 
-- Renovate (the `bot-adam` GitHub App) marks only the updates in `.renovate/autoMerge.json5` and `.renovate/grafanaDashboards.json5` for auto-merge: GitHub Actions, `kube-prometheus-stack` patch and minor updates, `home-operations` image digests, and Grafana dashboard revisions. It turns on GitHub auto-merge for those when it opens the PR.
+- Renovate (the `bot-adam` GitHub App) opens the PRs and merges none of them: no Renovate rule sets `automerge`.
 - The `main` ruleset requires the `Kritika / Review` and `Flux Local - Success` statuses. It requires no approval. Rebase is the only merge method the repository allows.
 - Kritika (`bot-kritika[bot]`) reviews every PR and approves one when its review is clean. The approval and the risk rating are advice: neither merges a PR nor blocks one, and the status passes whatever the score.
-- A PR with auto-merge on merges as soon as both statuses pass, whether or not Kritika approved it.
+- No PR should have GitHub auto-merge on. One that does merges as soon as both statuses pass, whether or not Kritika approved it, so report it to the operator.
 - Every other PR stays open until the operator merges it. That merge is this skill's merge step.
 
 ## 1. Discover (read-only)

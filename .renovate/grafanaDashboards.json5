@@ -23,7 +23,6 @@
   packageRules: [
     {
       addLabels: ["renovate/grafana-dashboard"],
-      automerge: true,
       commitMessageExtra: "({{currentVersion}} → {{newVersion}})",
       commitMessageTopic: "dashboard {{depName}}",
       matchDatasources: ["custom.grafana-dashboards"],

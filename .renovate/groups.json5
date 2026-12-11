@@ -18,7 +18,6 @@
         "registry.k8s.io/kube-scheduler",
         "registry.k8s.io/kube-proxy",
       ],
-      automerge: false,
       group: {
         commitMessageTopic: "{{{groupName}}} group",
       },
@@ -36,7 +35,6 @@
       description: "Keep flate on one release in the workflow, .mise.toml and Kritika's review tools",
       groupName: "flate",
       matchPackageNames: ["home-operations/flate"],
-      automerge: false,
       // the workflow's action waits this long under the GitHub Actions rule; the other two wait with it
       minimumReleaseAge: "3 days",
       prCreation: "immediate",
@@ -72,13 +70,6 @@
       group: {
         commitMessageTopic: "{{{groupName}}} group",
       },
-    },
-    {
-      description: "Auto-merge TeslaMate dashboard patches alongside the image's patch auto-merge",
-      matchDatasources: ["github-releases"],
-      matchPackageNames: ["teslamate-org/teslamate"],
-      matchUpdateTypes: ["patch"],
-      automerge: true,
     },
     {
       description: "Cert-Manager Group",

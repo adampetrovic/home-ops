@@ -102,13 +102,12 @@ the take, with the search that came up empty, is enough.
 ### Renovate's rules
 
 `.renovaterc.json5` and the presets under `.renovate/` are the source for
-how Renovate treats this update: the `automerge` rules in
-`.renovate/autoMerge.json5` say whether the PR merges on its own, in which
-case the review is the last look before the merge; the `groupName` rules
-in `.renovate/groups.json5` say which PRs move several packages at once,
+how Renovate treats this update: the `groupName` rules in
+`.renovate/groups.json5` say which PRs move several packages at once,
 each of which the review covers; the labels from `.renovate/labels.json5`
 and the `!` that `.renovate/semanticCommits.json5` puts on a major update
 should agree with the title, and drift between them is worth a note.
+Renovate merges nothing itself: the operator merges every update.
 
 ## A change under `kubernetes/`
 
