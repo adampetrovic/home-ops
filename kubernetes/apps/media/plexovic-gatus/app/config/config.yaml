@@ -37,7 +37,6 @@ endpoints:
     url: http://plex.media.svc.cluster.local:32400/identity
     headers:
       Accept: application/json
-      X-Plex-Token: ${PLEX_TOKEN}
     interval: 1m
     ui:
       hide-hostname: true
@@ -45,27 +44,6 @@ endpoints:
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 2000"
-    alerts:
-      - type: telegram
-        send-on-resolved: true
-        failure-threshold: 3
-        success-threshold: 2
-
-  - name: Plex Library
-    group: plex
-    url: http://plex.media.svc.cluster.local:32400/library/sections/1/all
-    headers:
-      Accept: application/json
-      X-Plex-Container-Size: "1"
-      X-Plex-Token: ${PLEX_TOKEN}
-    interval: 15m
-    ui:
-      hide-hostname: true
-      hide-url: true
-    conditions:
-      - "[STATUS] == 200"
-      - "[BODY].MediaContainer.size >= 1"
-      - "[RESPONSE_TIME] < 10000"
     alerts:
       - type: telegram
         send-on-resolved: true

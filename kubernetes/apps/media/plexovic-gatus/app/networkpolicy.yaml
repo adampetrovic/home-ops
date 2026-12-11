@@ -25,7 +25,7 @@ spec:
           rules:
             http:
               - method: "^GET$"
-                path: "^/(identity|library/sections/1/all)([?].*)?$"
+                path: "^/identity([?].*)?$"
     - toEndpoints:
         - matchLabels:
             app.kubernetes.io/name: sonarr
