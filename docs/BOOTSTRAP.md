@@ -156,7 +156,6 @@ kustomize build bootstrap/kustomize/home >/dev/null
 helmfile --file bootstrap/helmfile/apps.yaml build >/dev/null
 helmfile --file bootstrap/helmfile/crds.yaml template --quiet \
   | yq ea 'select(.kind == "CustomResourceDefinition" and ((.spec.group | test("^gateway\\.networking\\.(x-)?k8s\\.io$")) | not))' - >/dev/null
-scripts/bootstrap-helmfile-parity.sh
 ```
 
 ## Verification

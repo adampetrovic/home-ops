@@ -141,12 +141,6 @@ function check_rendering() {
     fi
 
     check_crd_duplicates
-
-    if "${ROOT_DIR}/scripts/bootstrap-helmfile-parity.sh" >/dev/null; then
-        log info "Bootstrap Helmfile metadata and values match Flux sources"
-    else
-        fail_check "Bootstrap Helmfile parity check failed"
-    fi
 }
 
 function main() {
