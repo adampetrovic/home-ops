@@ -22,6 +22,7 @@ spec:
     keepHistory: false
   values:
     defaultPodOptions:
+      runtimeClassName: gvisor
       automountServiceAccountToken: false
       labels:
         policy.petrovic.network/public-app: "true"
