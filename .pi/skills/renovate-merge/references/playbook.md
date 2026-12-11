@@ -127,7 +127,7 @@ Do not turn on auto-merge for a PR to save a step: it would merge the moment its
 
 ### Reconciliation barrier
 
-- Allow the webhook roughly 30–60 seconds to start reconciliation, using a bounded `tools.bash` sleep only when needed. Codemode itself has no timers.
+- Flux polls `main` every minute. After a merge, run `flux reconcile source git flux-system -n flux-system` to fetch it at once instead of sleeping. Codemode itself has no timers.
 - Query PR merge commits and Flux source/Kustomization revisions. Verify the source revision includes the wave's merges (exact SHA or verified descendant), affected Kustomizations consumed it, and affected HelmReleases observed current generation/are Ready. A stale Ready=True from before the merge is not sufficient.
 - List what else merged since the wave began. An auto-merged PR in the same window is part of what you are verifying.
 - Verify actual target image/chart versions and workload readiness. For image digest-only updates, verify the new image reference rather than relying on unchanged tag strings.

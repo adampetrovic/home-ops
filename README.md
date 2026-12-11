@@ -185,8 +185,7 @@ The platform hosts **70+ applications** across multiple categories:
 ```mermaid
 graph TD
     A[Developer] -->|Git Push| B[GitHub Repository]
-    B -->|Webhook| C[Flux CD]
-    C -->|Pull Changes| B
+    C[Flux CD] -->|Poll every minute| B
     C -->|Apply Manifests| D[Kubernetes Cluster]
     D -->|Sync Status| C
     E[Renovate Bot] -->|Dependency Updates| B

@@ -34,7 +34,7 @@ spec:
         url: https://github.com/adampetrovic/home-ops
         ref: refs/heads/main
         path: kubernetes/flux/cluster
-        interval: 1h
+        interval: 1m
       commonMetadata:
         labels:
           app.kubernetes.io/name: flux

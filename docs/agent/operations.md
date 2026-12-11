@@ -56,11 +56,19 @@ kubectl kopiur logs snapshot -n <namespace> <snapshot-name>
 
 ## GitOps Reconciliation
 
-Flux reconciles cluster state from Git. A GitHub webhook notifies Flux on every push to `main`, triggering reconciliation quickly.
+Flux reconciles cluster state from Git. The `flux-system` GitRepository polls `main` every minute, so a push starts reconciling within a minute. Nothing on the internet can trigger Flux: there is no webhook receiver.
+
+To skip the wait after a push or merge, fetch `main` at once:
+
+```bash
+flux reconcile source git flux-system -n flux-system
+```
+
+The command returns once the new revision is fetched, and every Kustomization that uses the source then reconciles by itself. It only asks Flux to do sooner what it would do anyway, so it needs no approval.
 
 `install.remediation.retries: -1` means a failing new install keeps retrying until a corrected spec is pushed.
 
-Manual reconciliation when needed:
+To also force one Kustomization to re-apply, for example to retry a failed one:
 
 ```bash
 flux reconcile ks <app-name> -n <namespace> --with-source

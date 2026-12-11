@@ -9,7 +9,7 @@ tuppr is a Kubernetes controller that watches two custom resources — `TalosUpg
 ### Upgrade Flow
 
 1. **Renovate** detects a new Talos or Kubernetes version and opens a PR bumping the version in `talosupgrade.yaml` or `kubernetesupgrade.yaml`
-2. **PR is merged** → GitHub webhook fires → Flux reconciles the new version into the cluster
+2. **PR is merged** → Flux picks up the commit within a minute and reconciles the new version into the cluster
 3. **tuppr detects version drift** between the CR and the running cluster
 4. **Health checks run** — Kopiur must not have in-progress backup/restore/maintenance work, every CNPG cluster must be fully ready, and Ceph must not be `HEALTH_ERR` or report a blocking health code. The full gate and hook behaviour is in `docs/UPGRADE.md`
 5. **Talos upgrades** proceed node-by-node: drain → upgrade → reboot → verify → uncordon → health check → next node

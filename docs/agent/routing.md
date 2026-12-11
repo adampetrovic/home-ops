@@ -17,7 +17,7 @@ Both terminate TLS on port 443 with a wildcard certificate and redirect HTTP to 
 
 Use inline app-template `route:` definitions for simple routes owned by a single app-template HelmRelease. Use standalone `HTTPRoute` manifests when the route is shared, targets a proxy or external backend, spans unusual namespaces, needs complex rules, or belongs to a workload that is not rendered by app-template.
 
-Current intentional standalone route locations include Flux webhooks, Envoy proxy routes, observability endpoints with custom resources, Rook-Ceph dashboard routes, and Gateway self-check routes.
+Current intentional standalone route locations include Envoy proxy routes, observability endpoints with custom resources, Rook-Ceph dashboard routes, and Gateway self-check routes.
 
 ## App-Template Routes
 
