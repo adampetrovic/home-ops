@@ -68,7 +68,13 @@ spec:
                 memory: 1536Mi
               limits:
                 memory: 3Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
         pod:
+          labels:
+            policy.petrovic.network/public-app: "true"
+          automountServiceAccountToken: false
           annotations:
             k8s.v1.cni.cncf.io/networks: |
               [{
@@ -78,10 +84,13 @@ spec:
                 "mac": "9a:d4:f2:54:5a:97"
               }]
           securityContext:
+            runAsNonRoot: true
             runAsUser: 568
             runAsGroup: 568
             fsGroup: 568
             fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
     service:
       app:
         forceRename: *app

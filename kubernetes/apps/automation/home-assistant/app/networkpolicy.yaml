@@ -1,0 +1,71 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: home-assistant
+spec:
+  description: >-
+    Allow Home Assistant to reach its in-cluster dependencies and the UniFi
+    gateway. Device traffic leaves on the trusted-VLAN interface, which Cilium
+    does not see, so it needs no rule here.
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: home-assistant
+      app.kubernetes.io/controller: homeassistant
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: database
+            cnpg.io/cluster: postgres
+            cnpg.io/instanceRole: primary
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: mosquitto
+            app.kubernetes.io/controller: mosquitto
+      toPorts:
+        - ports:
+            - port: "1883"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: frigate
+            app.kubernetes.io/controller: frigate
+      toPorts:
+        - ports:
+            - port: "5000"
+              protocol: TCP
+            - port: "1984"
+              protocol: TCP
+            - port: "8554"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: go2rtc
+            app.kubernetes.io/controller: go2rtc
+      toPorts:
+        - ports:
+            - port: "80"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+            app.kubernetes.io/name: influxdb
+            app.kubernetes.io/controller: influxdb
+      toPorts:
+        - ports:
+            - port: "8086"
+              protocol: TCP
+    # UniFi Network and Protect on the gateway, including Protect's camera streams
+    - toCIDR:
+        - 10.0.0.1/32
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+            - port: "7441"
+              protocol: TCP
