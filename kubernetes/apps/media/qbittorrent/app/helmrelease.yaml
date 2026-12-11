@@ -22,12 +22,17 @@ spec:
     keepHistory: false
   values:
     defaultPodOptions:
+      labels:
+        policy.petrovic.network/public-app: "true"
+      automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 568
         runAsGroup: 568
         fsGroup: 568
         fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
