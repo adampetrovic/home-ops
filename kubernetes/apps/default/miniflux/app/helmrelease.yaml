@@ -54,7 +54,7 @@ spec:
               - secretRef:
                   name: miniflux-secret
             env:
-              BASE_URL: https://miniflux.${SECRET_PUBLIC_DOMAIN}
+              BASE_URL: https://miniflux.petrovic.network
               DISABLE_LOCAL_AUTH: '1'
               LOG_DATE_TIME: '1'
               METRICS_ALLOWED_NETWORKS: 10.69.0.0/16
@@ -66,7 +66,7 @@ spec:
               OAUTH2_USER_CREATION: '1'
               OAUTH2_OIDC_DISCOVERY_ENDPOINT: https://auth.${SECRET_PUBLIC_DOMAIN}
               OAUTH2_PROVIDER: oidc
-              OAUTH2_REDIRECT_URL: https://miniflux.${SECRET_PUBLIC_DOMAIN}/oauth2/oidc/callback
+              OAUTH2_REDIRECT_URL: https://miniflux.petrovic.network/oauth2/oidc/callback
               POLLING_SCHEDULER: round_robin
               POLLING_FREQUENCY: 60
               RUN_MIGRATIONS: 1
@@ -115,7 +115,7 @@ spec:
         annotations:
           gatus.home-operations.com/enabled: "true"
         hostnames:
-          - miniflux.${SECRET_PUBLIC_DOMAIN}
+          - miniflux.petrovic.network
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network

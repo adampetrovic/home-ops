@@ -46,7 +46,7 @@ spec:
               READECK_LOG_FORMAT: text
               READECK_SERVER_HOST: 0.0.0.0
               READECK_SERVER_PORT: &port 8000
-              READECK_SERVER_BASE_URL: https://readeck.${SECRET_PUBLIC_DOMAIN}
+              READECK_SERVER_BASE_URL: https://readeck.petrovic.network
               READECK_AUTH_OIDC_PROVIDERS_1_NAME: Authelia
               READECK_AUTH_OIDC_PROVIDERS_1_URL: https://auth.${SECRET_PUBLIC_DOMAIN}
               READECK_AUTH_OIDC_PROVIDERS_1_CLIENT_ID: readeck
@@ -82,9 +82,9 @@ spec:
         annotations:
           gatus.home-operations.com/enabled: "true"
         hostnames:
-          - "readeck.${SECRET_PUBLIC_DOMAIN}"
+          - "readeck.petrovic.network"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
     persistence:
       data:
