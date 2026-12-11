@@ -94,6 +94,8 @@ spec:
             fsGroup: 568
             runAsNonRoot: true
             fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
             supplementalGroups: [44, 100]
 
       machine-learning:
@@ -144,6 +146,8 @@ spec:
             fsGroup: 568
             runAsNonRoot: true
             fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
 
     service:
       server:
