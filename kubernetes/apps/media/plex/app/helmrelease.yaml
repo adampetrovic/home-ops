@@ -86,6 +86,10 @@ spec:
             args:
               - --config-yaml
               - /etc/vector/vector.yaml
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
             resources:
               requests:
                 cpu: 50m
