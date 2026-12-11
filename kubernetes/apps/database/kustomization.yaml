@@ -10,3 +10,13 @@ components:
 resources:
   - ./cloudnative-pg/ks.yaml
   - ./dragonfly/ks.yaml
+labels:
+  - pairs:
+      pod-security.kubernetes.io/audit: baseline
+      pod-security.kubernetes.io/warn: baseline
+    includeSelectors: false
+    includeTemplates: false
+    fields:
+      - kind: Namespace
+        path: metadata/labels
+        create: true

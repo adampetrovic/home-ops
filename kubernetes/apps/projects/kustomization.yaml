@@ -11,3 +11,13 @@ components:
 resources:
   - ./fernwood/ks.yaml
   - ./healthng/ks.yaml
+labels:
+  - pairs:
+      pod-security.kubernetes.io/audit: restricted
+      pod-security.kubernetes.io/warn: restricted
+    includeSelectors: false
+    includeTemplates: false
+    fields:
+      - kind: Namespace
+        path: metadata/labels
+        create: true
