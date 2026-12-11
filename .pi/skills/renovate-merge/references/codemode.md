@@ -227,7 +227,7 @@ After inspecting the initial snapshot, save `store("renovate.baseline", load("re
 
 Choose the next PR manually from the approved wave after its barrier has passed. The approval record is `{number, sha}` tied to the actual user reply. Replace `1234` with that selected number; do not execute this example literally.
 
-The `main` ruleset needs passing `Kritika / Review` and `Flux Local - Success` statuses and no approval on the PR. The plan approval is the only gate, so the script refuses a PR without a stored one.
+The `main` ruleset restricts updates to the operator, so the merge uses `--admin`, which also skips the required `Kritika / Review` and `Flux Local - Success` statuses. The script checks both itself and refuses a PR without a stored plan approval.
 
 ```js
 // @options: {"max_output_tokens": 1500, "timeout_ms": 180000}
@@ -244,11 +244,11 @@ if (p.state !== "OPEN" || p.isDraft || p.mergeable !== "MERGEABLE" || p.headRefO
 for (const [name, pass] of [["Kritika / Review", c => c.state === "SUCCESS"], ["Flux Local - Success", c => c.conclusion === "SUCCESS"]]) {
   const check = (p.statusCheckRollup || []).find(c => (c.context || c.name) === name);
   if (!check || !pass(check))
-    throw new Error(`${name} is ${check?.state || check?.conclusion || "missing"} on the head; the ruleset will refuse this merge`);
+    throw new Error(`${name} is ${check?.state || check?.conclusion || "missing"} on the head; do not merge`);
 }
 // Nothing has changed yet: throwing above is safe. From here on, record instead of throwing.
 const merge = await tools.bash({
-  command:`gh pr merge ${number} --rebase --delete-branch --match-head-commit ${approval.sha}`,timeout:90
+  command:`gh pr merge ${number} --rebase --delete-branch --admin --match-head-commit ${approval.sha}`,timeout:90
 });
 // Do not throw after mutation: persist uncertainty for recovery on the next call.
 const entry = {number,sha:approval.sha,at:new Date().toISOString(),

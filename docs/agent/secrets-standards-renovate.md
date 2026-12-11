@@ -90,7 +90,7 @@ Renovate opens a pull request only once a release is at least 48 hours old.
 
 Renovate merges nothing. No rule sets `automerge`, and the operator merges every update. Don't add an `automerge` rule: the bot would then be able to change `main`, and through it the cluster, with no person involved.
 
-- The `main` ruleset requires the `Kritika / Review` and `Flux Local - Success` statuses. It requires no approval.
+- The `main` ruleset requires the `Kritika / Review` and `Flux Local - Success` statuses and no approval. It also restricts updates to the operator, so the bot cannot merge its own pull requests. See "Repository Settings" in `operations.md`.
 - Kritika reviews every pull request except forks, and approves one when its review is clean. Its approval and its risk rating are advice: they merge nothing, and the status passes whatever the score.
 - Kritika never approves a pull request that changes `.kritika.yaml` or another file that configures it.
 - Kritika's review procedure for updates is the `reviewing-pull-requests` skill under `.agents/skills/`, which `.kritika.yaml` loads into every review.

@@ -92,6 +92,16 @@ gh run view <run-id> --log-failed
 
 Then fix and push again.
 
+## Repository Settings
+
+These live in GitHub, not in Git. Changing one is a live change that needs the operator's approval.
+
+- Ruleset `main` requires the `Kritika / Review` and `Flux Local - Success` statuses, blocks force-pushes and deletion, and restricts updates. The repository admin role bypasses it, so only the operator can push to `main` or merge into it, and no app or workflow token can.
+- Because of the update restriction, GitHub reports every pull request as blocked. Merge with `gh pr merge <number> --rebase --delete-branch --admin`, or tick the bypass box in the web UI. The bypass skips the required statuses as well, so check them yourself before merging.
+- Actions may only come from GitHub or from the repository's allow-list, and must be pinned to a full commit SHA. A workflow that uses a new third-party action fails at start-up until the operator adds the action under Settings → Actions → General.
+- The default workflow token is read-only. A job that writes anything must declare its own `permissions:`.
+- Secret scanning and push protection are on. A push that contains a recognised credential is rejected.
+
 ## Debugging Applications
 
 Common read-only checks:

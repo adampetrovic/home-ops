@@ -8,7 +8,7 @@ Kritika reviews every Renovate PR and approves the ones whose review is clean. I
 
 - Merge a PR only after the operator approved the presented plan for that PR and head SHA. Kritika's score, risk rating, or approval is evidence for the plan, never permission.
 - Do not merge a PR whose `Kritika / Review` status is failing, pending, or missing on its head commit. Get it reviewed, or hand it to the operator.
-- Stay inside the `main` ruleset: no `--admin`, and do not turn on auto-merge for a PR.
+- Every merge needs `--admin`, because the `main` ruleset lets only the operator update `main`. The bypass skips the required statuses too, so never merge unless `Kritika / Review` and `Flux Local - Success` are passing on the head commit. Do not turn on auto-merge for a PR.
 - Kritika can approve a Talos, Kubernetes, or other platform update. Its approval means the review found nothing; the isolation and approval rules below still apply in full.
 
 ## Talos Renovate PRs are isolated maintenance

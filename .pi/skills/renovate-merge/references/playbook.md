@@ -5,7 +5,7 @@ Use the executable patterns in [codemode.md](codemode.md). Mandatory Talos rules
 ## How updates reach `main`
 
 - Renovate (the `bot-adam` GitHub App) opens the PRs and merges none of them: no Renovate rule sets `automerge`.
-- The `main` ruleset requires the `Kritika / Review` and `Flux Local - Success` statuses. It requires no approval. Rebase is the only merge method the repository allows.
+- The `main` ruleset requires the `Kritika / Review` and `Flux Local - Success` statuses and no approval. It also restricts updates to the operator, so GitHub reports every PR as blocked and a merge is an admin bypass. Rebase is the only merge method the repository allows.
 - Kritika (`bot-kritika[bot]`) reviews every PR and approves one when its review is clean. The approval and the risk rating are advice: neither merges a PR nor blocks one, and the status passes whatever the score.
 - No PR should have GitHub auto-merge on. One that does merges as soon as both statuses pass, whether or not Kritika approved it, so report it to the operator.
 - Every other PR stays open until the operator merges it. That merge is this skill's merge step.
@@ -117,13 +117,13 @@ For Talos, also verify Ceph `HEALTH_OK`, no active Kopiur snapshot or restore, a
 For each PR in the approved wave, **sequentially**:
 
 1. Verify it is still open, not a draft, mergeable, its head SHA matches the approved review, and `Kritika / Review` and `Flux Local - Success` are `success` on that head. A failing or missing status blocks the merge: stop and report it.
-2. Merge it: `gh pr merge <number> --rebase --delete-branch --match-head-commit <reviewed-sha>`. This is the mutation the plan approval covers. Never merge a PR outside the approved plan.
+2. Merge it: `gh pr merge <number> --rebase --delete-branch --admin --match-head-commit <reviewed-sha>`. This is the mutation the plan approval covers. Never merge a PR outside the approved plan.
 
 Stop on draft/conflicting/unknown mergeability or command failure. Do not auto-retry an ambiguous result: query PR state first.
 
 Record each confirmed merge (number, reviewed SHA, merge commit, and time) in its own successful codemode call. Tools are real mutations and are not rolled back on script failure; `store()` writes persist only when the script succeeds. Do not put a whole rollout into one long script.
 
-Do not turn on auto-merge for a PR to save a step: it would merge the moment its statuses pass, outside wave monitoring. Do not use `--admin`: it skips the ruleset this flow depends on. A PR that cannot merge within the ruleset goes back to the operator.
+Do not turn on auto-merge for a PR to save a step: it would merge the moment its statuses pass, outside wave monitoring. `--admin` is required, and it skips the required statuses along with the update restriction, so the status check in step 1 is the only thing that enforces them. A PR that fails that check goes back to the operator.
 
 ### Reconciliation barrier
 

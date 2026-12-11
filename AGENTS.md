@@ -87,7 +87,7 @@ Read the relevant doc before making non-trivial changes:
 - Flux reconciles from `main`; a GitHub webhook triggers reconciliation shortly after pushes.
 - Use `kubectl kopiur` for Kopiur backup status, snapshot, log, browse, maintenance, suspend/resume, and restore operations; read `.pi/skills/kopiur/SKILL.md` before using it.
 - CI checks are useful but not a default merge gate unless the user explicitly asks to wait.
-- GitHub PRs in this repo only allow rebase merges; use `gh pr merge --rebase --delete-branch` and do not try squash or merge commits.
+- GitHub PRs in this repo only allow rebase merges; use `gh pr merge --rebase --delete-branch --admin` and do not try squash or merge commits. Only the operator may update `main`, so every merge is an admin bypass that also skips the required statuses: confirm `Kritika / Review` and `Flux Local - Success` passed on the head commit first. See "Repository Settings" in `docs/agent/operations.md`.
 - After Talos or Kubernetes rollouts, verify LoadBalancer/BGP endpoint sanity for services using `externalTrafficPolicy: Local`.
 
 ## High-Priority Warnings
