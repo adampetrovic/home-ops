@@ -26,10 +26,13 @@ spec:
       labels:
         policy.petrovic.network/public-app: "true"
       securityContext:
+        runAsNonRoot: true
         runAsUser: 568
         runAsGroup: 568
         fsGroup: 568
         fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
     controllers:
       authelia:
         replicas: 2
@@ -107,6 +110,11 @@ spec:
             args:
               - --config
               - /config/configuration.yml
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
     service:
       app:
         controller: authelia
