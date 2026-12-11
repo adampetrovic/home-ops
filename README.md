@@ -198,7 +198,6 @@ graph TD
 1. **Source Controller** - Monitors Git repositories and Helm charts
 2. **Kustomize Controller** - Applies Kustomize configurations
 3. **Helm Controller** - Manages Helm releases
-4. **Notification Controller** - Receives the GitHub webhook and dispatches events
 
 ### Security Architecture
 
