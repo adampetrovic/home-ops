@@ -19,6 +19,7 @@ spec:
       retries: 3
   values:
     defaultPodOptions:
+      runtimeClassName: gvisor
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
