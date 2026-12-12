@@ -20,8 +20,6 @@ spec:
   values:
     defaultPodOptions:
       automountServiceAccountToken: false
-      labels:
-        policy.petrovic.network/public-app: "true"
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -92,7 +90,7 @@ spec:
               SPARKY_FITNESS_OIDC_AUTH_ENABLED: "true"
               SPARKY_FITNESS_OIDC_PROVIDER_SLUG: authelia
               SPARKY_FITNESS_OIDC_PROVIDER_NAME: Authelia
-              SPARKY_FITNESS_OIDC_ISSUER_URL: https://auth.${SECRET_PUBLIC_DOMAIN}
+              SPARKY_FITNESS_OIDC_ISSUER_URL: https://auth.petrovic.network
               SPARKY_FITNESS_OIDC_CLIENT_ID: sparkyfitness
               SPARKY_FITNESS_OIDC_SCOPE: openid email profile groups
               SPARKY_FITNESS_OIDC_ADMIN_GROUP: admin

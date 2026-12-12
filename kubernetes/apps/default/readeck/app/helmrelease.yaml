@@ -31,8 +31,6 @@ spec:
     controllers:
       readeck:
         pod:
-          labels:
-            policy.petrovic.network/public-app: "true"
           automountServiceAccountToken: false
         annotations:
           reloader.stakater.com/auto: "true"
@@ -48,7 +46,7 @@ spec:
               READECK_SERVER_PORT: &port 8000
               READECK_SERVER_BASE_URL: https://readeck.petrovic.network
               READECK_AUTH_OIDC_PROVIDERS_1_NAME: Authelia
-              READECK_AUTH_OIDC_PROVIDERS_1_URL: https://auth.${SECRET_PUBLIC_DOMAIN}
+              READECK_AUTH_OIDC_PROVIDERS_1_URL: https://auth.petrovic.network
               READECK_AUTH_OIDC_PROVIDERS_1_CLIENT_ID: readeck
               READECK_AUTH_OIDC_PROVIDERS_1_GROUPS: admin=admin users=user
               READECK_AUTH_OIDC_PROVIDERS_1_PROVISIONING: "true"

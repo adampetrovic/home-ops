@@ -38,8 +38,6 @@ spec:
     controllers:
       miniflux:
         pod:
-          labels:
-            policy.petrovic.network/public-app: "true"
           automountServiceAccountToken: false
         replicas: 1
         strategy: RollingUpdate
@@ -64,7 +62,7 @@ spec:
               OAUTH2_CLIENT_ID: miniflux
               OAUTH2_GROUP_CLAIM: groups
               OAUTH2_USER_CREATION: '1'
-              OAUTH2_OIDC_DISCOVERY_ENDPOINT: https://auth.${SECRET_PUBLIC_DOMAIN}
+              OAUTH2_OIDC_DISCOVERY_ENDPOINT: https://auth.petrovic.network
               OAUTH2_PROVIDER: oidc
               OAUTH2_REDIRECT_URL: https://miniflux.petrovic.network/oauth2/oidc/callback
               POLLING_SCHEDULER: round_robin

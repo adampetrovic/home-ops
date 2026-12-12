@@ -147,14 +147,14 @@ An app is public if any of its routes use `envoy-external` (any public domain, i
    apiVersion: cilium.io/v2
    kind: CiliumNetworkPolicy
    metadata:
-     name: miniflux
+     name: my-app
    spec:
      description: >-
-       Allow Miniflux to reach PostgreSQL.
+       Allow my-app to reach PostgreSQL.
      endpointSelector:
        matchLabels:
-         app.kubernetes.io/name: miniflux
-         app.kubernetes.io/controller: miniflux
+         app.kubernetes.io/name: my-app
+         app.kubernetes.io/controller: my-app
      egress:
        - toEndpoints:
            - matchLabels:
