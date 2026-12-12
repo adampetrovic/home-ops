@@ -1,0 +1,39 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: public-app-rules
+  labels:
+    prometheus: k8s
+    role: alert-rules
+spec:
+  groups:
+    - name: public-app
+      rules:
+        - alert: PublicAppBlockedReachingPods
+          expr: |-
+            (
+              count_over_time((
+                sum by (source_namespace, source, destination_namespace) (
+                  increase(hubble_policy_verdicts_total{action="dropped", direction="egress", destination_namespace!=""}[5m])
+                ) > 0
+              )[15m:5m]) >= 2
+            )
+            * on (source_namespace, source) group_left ()
+            label_replace(label_replace(
+              max by (namespace, workload) (
+                kube_pod_labels{label_policy_petrovic_network_public_app="true"}
+                * on (namespace, pod) group_left (workload)
+                namespace_workload_pod:kube_pod_owner:relabel
+              ), "source_namespace", "$1", "namespace", "(.*)"), "source", "$1", "workload", "(.*)")
+          annotations:
+            summary: >-
+              {{ $labels.source_namespace }}/{{ $labels.source }} keeps being blocked
+              from reaching pods in {{ $labels.destination_namespace }}
+            description: >-
+              A fenced public app has had connections to other pods blocked in two of
+              the last three 5-minute windows. Either it has a dependency missing from
+              its networkpolicy.yaml, or something in the pod is probing the cluster.
+          labels:
+            severity: warning

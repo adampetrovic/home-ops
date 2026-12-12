@@ -1,0 +1,13 @@
+---
+groups:
+  - name: authelia
+    rules:
+      - alert: AutheliaFailedSignIns
+        expr: |
+          sum by (app) (count_over_time({app="authelia"} |= "Unsuccessful 1FA authentication attempt"[10m])) >= 5
+        labels:
+          severity: warning
+          category: logs
+        annotations:
+          app: "{{ $labels.app }}"
+          summary: "Authelia has rejected five or more sign-ins in 10 minutes"

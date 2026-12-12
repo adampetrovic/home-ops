@@ -11,6 +11,12 @@ configMapGenerator:
   - name: authelia-configmap
     files:
       - ./config/configuration.yml
+  - name: authelia-loki-rules
+    files:
+      - authelia.yaml=./lokirule.yaml
+    options:
+      labels:
+        loki_rule: "true"
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
