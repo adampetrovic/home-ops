@@ -28,7 +28,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/timberio/vector
-              tag: 0.63.0-alpine@sha256:de96ff111a4a060b655d75d0d2a3ced2e6d8c83399803b726e4800fc2a1dd343
+              tag: 0.64.0-alpine@sha256:27d3b143120b514d456d5bb0efbce544971321cbefe158c57995506fe45608c7
             env:
               VECTOR_DANGEROUSLY_ALLOW_ENV_VAR_INTERPOLATION: "true"
             args: ["--config", "/etc/vector/vector.yaml"]
