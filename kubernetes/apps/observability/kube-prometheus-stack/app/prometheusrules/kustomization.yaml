@@ -7,6 +7,5 @@ resources:
   - ./health-rules.yaml
   - ./node-rules.yaml
   - ./prometheusrule.yaml
-  - ./public-app-rules.yaml
   - ./smart-rules.yaml
   - ./wan-rules.yaml
