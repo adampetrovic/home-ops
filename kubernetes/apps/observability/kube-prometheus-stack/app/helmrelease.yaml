@@ -87,7 +87,8 @@ spec:
           registry: quay.io
           repository: prometheus/prometheus
           tag: v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438
-        version: v3.16.0
+        # renovate: datasource=docker depName=quay.io/prometheus/prometheus
+        version: v3.17.0
         securityContext:
           runAsNonRoot: true
           runAsUser: 64535
