@@ -37,7 +37,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/golift/unpackerr
-              tag: v1.1.0@sha256:d4896bf1426ed8a0b5fbcc33e7280e90a110b0c3f83c06ab78b9b5d0c1f7a1a4
+              tag: v1.1.1@sha256:47eadf047bafaa7a7033a667673b75aec9926ea07c2fa786294a3a244ccae11f
             envFrom:
               - secretRef:
                   name: unpackerr-secret
