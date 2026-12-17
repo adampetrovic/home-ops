@@ -126,7 +126,7 @@ spec:
     sidecar:
       image:
         repository: ghcr.io/home-operations/k8s-sidecar
-        tag: 2.14.3@sha256:cc81b13164b15474260b8721bb6a63da2212a704fb92b5496091aabae3038487
+        tag: 2.18.0@sha256:390b2c877441d2ea060a0ec8c3c3e830b9bf9fa64a09f27e30720c68908da475
       resources:
         requests:
           cpu: 10m
