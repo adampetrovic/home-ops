@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: dispatcharr
+spec:
+  description: >-
+    Dispatcharr signs in whoever Authelia's identity header names, so only the
+    internal gateway may reach the web port. Plex reaches the tuner port.
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: dispatcharr
+      app.kubernetes.io/controller: dispatcharr
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: network
+            gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+      toPorts:
+        - ports:
+            - port: "9191"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: plex
+            app.kubernetes.io/controller: plex
+      toPorts:
+        - ports:
+            - port: "9192"
+              protocol: TCP
