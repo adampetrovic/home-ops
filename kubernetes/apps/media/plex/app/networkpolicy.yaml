@@ -6,7 +6,8 @@ metadata:
   name: plex
 spec:
   description: >-
-    Allow Plex's Vector sidecar to push logs to Loki, and nothing else on Loki.
+    Allow Plex's Vector sidecar to push logs to Loki, and nothing else on Loki,
+    and allow Plex Live TV to reach the Dispatcharr tuner.
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: plex
@@ -25,3 +26,11 @@ spec:
             http:
               - method: "^POST$"
                 path: "^/loki/api/v1/push$"
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: dispatcharr
+            app.kubernetes.io/controller: dispatcharr
+      toPorts:
+        - ports:
+            - port: "9192"
+              protocol: TCP
