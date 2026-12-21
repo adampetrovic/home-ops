@@ -9,7 +9,7 @@ metadata:
     kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgis:18.7-3.7.0-standard-bookworm@sha256:6f3114f67dcb28fe88a8c975779dfc95e11e869e16dabdffb1f2aec208e07094
+  imageName: ghcr.io/cloudnative-pg/postgis:18.7-3.7.0-standard-bookworm@sha256:d4d417d8937bcb8f06e467b48d9b7284eb430ea3a62891480fb0d5fa5ff15961
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover
   storage:
