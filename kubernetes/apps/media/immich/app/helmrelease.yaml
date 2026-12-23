@@ -35,7 +35,7 @@ spec:
             env:
               TZ: Australia/Sydney
               IMMICH_PORT: &port 2283
-              IMMICH_MACHINE_LEARNING_URL: http://immich-machine-learning:3003
+              IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://immich-machine-learning:3003
               REDIS_HOSTNAME: immich-dragonfly.media.svc.cluster.local
               DB_VECTOR_EXTENSION: vectorchord
             probes:
@@ -215,6 +215,9 @@ spec:
       cache:
         type: emptyDir
         advancedMounts:
+          server:
+            app:
+              - path: /cache
           machine-learning:
             app:
               - path: /cache
