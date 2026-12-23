@@ -41,7 +41,7 @@ spec:
               IMMICH_CONFIG_NEW_VERSION_CHECK_ENABLED: "false"
               IMMICH_CONFIG_NOTIFICATIONS_SMTP_ENABLED: "true"
               IMMICH_CONFIG_NOTIFICATIONS_SMTP_FROM: "Petrovic Photos <photos@${SECRET_PUBLIC_DOMAIN}>"
-              IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_HOST: smtp-relay.network.svc.cluster.local
+              IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_HOST: smtp.petrovic.network
               IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_PORT: "25"
               IMMICH_CONFIG_OAUTH_AUTO_LAUNCH: "true"
               IMMICH_CONFIG_OAUTH_BUTTON_TEXT: Login with Authelia
