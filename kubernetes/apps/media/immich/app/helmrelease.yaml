@@ -35,7 +35,24 @@ spec:
             env:
               TZ: Australia/Sydney
               IMMICH_PORT: &port 2283
+              IMMICH_CONFIG_BACKUP_DATABASE_ENABLED: "false"
+              IMMICH_CONFIG_FFMPEG_ACCEL: qsv
               IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://immich-machine-learning:3003
+              IMMICH_CONFIG_NEW_VERSION_CHECK_ENABLED: "false"
+              IMMICH_CONFIG_NOTIFICATIONS_SMTP_ENABLED: "true"
+              IMMICH_CONFIG_NOTIFICATIONS_SMTP_FROM: "Petrovic Photos <photos@${SECRET_PUBLIC_DOMAIN}>"
+              IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_HOST: smtp-relay.network.svc.cluster.local
+              IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_PORT: "25"
+              IMMICH_CONFIG_OAUTH_AUTO_LAUNCH: "true"
+              IMMICH_CONFIG_OAUTH_BUTTON_TEXT: Login with Authelia
+              IMMICH_CONFIG_OAUTH_CLIENT_ID: immich
+              IMMICH_CONFIG_OAUTH_ENABLED: "true"
+              IMMICH_CONFIG_OAUTH_ISSUER_URL: "https://auth.${SECRET_PUBLIC_DOMAIN}"
+              IMMICH_CONFIG_OAUTH_MOBILE_OVERRIDE_ENABLED: "true"
+              IMMICH_CONFIG_OAUTH_MOBILE_REDIRECT_URI: "https://photos.${SECRET_PUBLIC_DOMAIN}/api/oauth/mobile-redirect"
+              IMMICH_CONFIG_PASSKEY_ENABLED: "false"
+              IMMICH_CONFIG_PASSWORD_LOGIN_ENABLED: "false"
+              IMMICH_CONFIG_SERVER_EXTERNAL_DOMAIN: "https://photos.${SECRET_PUBLIC_DOMAIN}"
               REDIS_HOSTNAME: immich-dragonfly.media.svc.cluster.local
               DB_VECTOR_EXTENSION: vectorchord
             probes:

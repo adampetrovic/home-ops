@@ -6,7 +6,7 @@ metadata:
   name: immich
 spec:
   description: >-
-    Allow the Immich server to reach its PostgreSQL, Dragonfly and machine learning.
+    Allow the Immich server to reach its PostgreSQL, Dragonfly, machine learning and the SMTP relay.
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: immich
@@ -37,4 +37,13 @@ spec:
       toPorts:
         - ports:
             - port: "3003"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: network
+            app.kubernetes.io/name: smtp-relay
+            app.kubernetes.io/controller: smtp-relay
+      toPorts:
+        - ports:
+            - port: "25"
               protocol: TCP
