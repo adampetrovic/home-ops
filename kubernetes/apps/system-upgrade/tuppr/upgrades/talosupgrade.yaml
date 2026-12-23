@@ -7,7 +7,7 @@ metadata:
 spec:
   talos:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/talos
-    version: v1.14.8
+    version: v1.15.0
   parallelism: 1
   policy:
     rebootMode: powercycle
