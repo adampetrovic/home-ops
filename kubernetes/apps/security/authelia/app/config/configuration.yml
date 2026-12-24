@@ -97,7 +97,7 @@ identity_providers:
         require_pkce: true
         pkce_challenge_method: S256
         scopes: ["openid", "profile", "groups", "offline_access"]
-        grant_types: ["authorization_code", "refresh_token"]
+        grant_types: ["authorization_code", "urn:ietf:params:oauth:grant-type:device_code", "refresh_token"]
         response_types: ["code"]
         redirect_uris: ["http://localhost:8000", "http://localhost:18000"]
         userinfo_signed_response_alg: none

@@ -36,6 +36,7 @@ Kubernetes:
 
 ```bash
 just kube kubeconfig   # add the Authelia OIDC context home-ops to the default kubeconfig
+just kube login        # sign in to home-ops with a device code when no local browser is available
 just kube delete-failed-pods
 just kube validate   # yamllint (kube lint) + kustomize build of every Flux Kustomization path (kube build) + kube test
 just kube test       # flate renders every Kustomization and HelmRelease offline and fails on a render error

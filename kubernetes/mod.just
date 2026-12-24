@@ -27,6 +27,14 @@ kubeconfig:
     kubectl config set-context home-ops --cluster=home-ops --user=oidc@home-ops
     kubectl config use-context home-ops
 
+[doc('Sign in to the home-ops context with an Authelia device code, for sessions with no local browser')]
+login:
+    args=()
+    while IFS= read -r arg; do args+=("${arg}"); done < <(
+        kubectl config view --raw -o json | jq -r '.users[] | select(.name == "oidc@home-ops") | .user.exec.args[]'
+    )
+    kubelogin "${args[@]}" --grant-type=device-code --skip-open-browser >/dev/null
+
 [doc('Delete Failed (including evicted) and Succeeded pods')]
 delete-failed-pods:
     for phase in Failed Succeeded; do
