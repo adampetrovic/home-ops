@@ -38,7 +38,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/codewithcj/sparkyfitness
-              tag: v1.13.2@sha256:155cb6ad2cc0de06007199f5ba7628c37bdeedbe10068527d855e6f2fc961837
+              tag: v1.14.1@sha256:5678987c437a6b4eee5b1a129072f2d83c19df026b33d4d14f9c938c32e39291
             env:
               TZ: Australia/Sydney
               NGINX_LISTEN_PORT: &port 8080
