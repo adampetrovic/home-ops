@@ -72,7 +72,7 @@ spec:
           server:
             image:
               repository: mirror.gcr.io/codewithcj/sparkyfitness_server
-              tag: v1.13.2@sha256:4fb4dbf6b10683c838141574bfe01cd64e0793a321a1c0b3c8f2d9c60e2c043c
+              tag: v1.14.1@sha256:203328fd7aaf8c50af13a0900ce5c72735749e27ec6a1173b9c1631a8fbf17c7
             env:
               TZ: Australia/Sydney
               NODE_ENV: production
