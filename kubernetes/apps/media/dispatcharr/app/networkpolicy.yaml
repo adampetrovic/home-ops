@@ -7,7 +7,8 @@ metadata:
 spec:
   description: >-
     Dispatcharr signs in whoever Authelia's identity header names, so only the
-    internal gateway may reach the web port. Plex reaches the tuner port.
+    internal gateway may reach the web port. Plex and Jellyfin reach the tuner
+    port.
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: dispatcharr
@@ -25,6 +26,9 @@ spec:
         - matchLabels:
             app.kubernetes.io/name: plex
             app.kubernetes.io/controller: plex
+        - matchLabels:
+            app.kubernetes.io/name: jellyfin
+            app.kubernetes.io/controller: jellyfin
       toPorts:
         - ports:
             - port: "9192"

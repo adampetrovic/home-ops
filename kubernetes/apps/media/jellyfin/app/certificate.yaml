@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cert-manager.io/certificate_v1.json
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: jellyfin
+spec:
+  secretName: jellyfin-tls
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  commonName: "jellyfin.${SECRET_PUBLIC_DOMAIN}"
+  dnsNames:
+    - "jellyfin.${SECRET_PUBLIC_DOMAIN}"
+  privateKey:
+    rotationPolicy: Always
+  keystores:
+    pkcs12:
+      create: true
+      profile: Modern2023
+      # The private key sits unencrypted beside the keystore in the same Secret.
+      password: jellyfin
