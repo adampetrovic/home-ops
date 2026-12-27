@@ -12,3 +12,4 @@ stringData:
   SECRET_CLOUDFLARE_TUNNEL_ID: placeholder
   SECRET_PLEX_DOMAIN: placeholder
   SECRET_PUBLIC_DOMAIN: placeholder
+  SECRET_WAN_IP: placeholder
