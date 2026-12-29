@@ -46,6 +46,16 @@ spec:
               HBOX_MAILER_FROM: homebox@petrovic.network
               HBOX_MAILER_USERNAME: unused
               HBOX_MAILER_PASSWORD: unused
+              HBOX_OPTIONS_HOSTNAME: homebox.petrovic.network
+              HBOX_OPTIONS_TRUST_PROXY: "true"
+              HBOX_OPTIONS_ALLOW_REGISTRATION: "false"
+              HBOX_OPTIONS_ALLOW_LOCAL_LOGIN: "false"
+              HBOX_OIDC_ENABLED: "true"
+              HBOX_OIDC_ISSUER_URL: https://auth.petrovic.network
+              HBOX_OIDC_CLIENT_ID: homebox
+              HBOX_OIDC_SCOPE: openid profile email groups
+              HBOX_OIDC_AUTO_REDIRECT: "true"
+              HBOX_OIDC_BUTTON_TEXT: Sign in with Authelia
             envFrom:
               - secretRef:
                   name: homebox-secret
