@@ -123,6 +123,7 @@ The platform hosts **70+ applications** across multiple categories:
 - **[Miniflux](https://miniflux.app)** - Minimalist RSS reader
 - **[Paperless-NGX](https://paperless-ngx.readthedocs.io)** - Document management system
 - **[Actual Budget](https://actualbudget.org)** - Local-first personal budgeting
+- **[Homebox](https://github.com/sysadminsmedia/homebox)** - Home inventory management
 - **[Readeck](https://readeck.org)** - Read-it-later and bookmark archive
 - **[Hister](https://github.com/asciimoo/hister)** - Searchable index of browsing history
 
