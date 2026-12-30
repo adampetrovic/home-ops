@@ -41,6 +41,9 @@ spec:
               GOMEMLIMIT: 2300MiB
               HISTER__SERVER__ADDRESS: 0.0.0.0:4433
               HISTER__SERVER__BASE_URL: https://hister.petrovic.network
+            envFrom:
+              - secretRef:
+                  name: hister-secret
             probes:
               liveness: &probes
                 enabled: true

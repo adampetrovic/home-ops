@@ -13,6 +13,8 @@ spec:
   components:
     - ../../../../components/kopiur/backup
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: kopiur-repositories
       namespace: kopiur-system
     - name: rook-ceph-cluster
