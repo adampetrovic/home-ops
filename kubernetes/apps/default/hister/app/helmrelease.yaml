@@ -47,7 +47,7 @@ spec:
                 custom: true
                 spec:
                   httpGet:
-                    path: /
+                    path: /health
                     port: &port 4433
                   initialDelaySeconds: 5
                   periodSeconds: 10
