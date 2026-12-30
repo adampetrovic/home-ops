@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/hansford909/nesthealth-server
-              tag: 1.0.2@sha256:b661cc6f07a4be9688867e265c0db29a0a976faee16c141325485761ff14c829
+              tag: 1.1.3@sha256:ee7f925608574f7e189bc9d61f9a281cd62d2c4fd14d68341388a407a2a31b79
             env:
               TZ: Australia/Sydney
               PORT: &port 8080
