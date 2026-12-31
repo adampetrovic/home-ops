@@ -125,6 +125,12 @@ content: |
     enable_unprivileged_icmp = true
 ---
 apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: "*"
+endpoints:
+  - url: http://127.0.0.1:30020
+---
+apiVersion: v1alpha1
 kind: EtcFileConfig
 name: nfsmount.conf
 mode: 0o644

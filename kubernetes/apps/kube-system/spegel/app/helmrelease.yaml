@@ -18,8 +18,11 @@ spec:
       strategy: rollback
       retries: 3
   values:
+    service:
+      registry:
+        nodePort: 30020
     spegel:
-      appendMirrors: true
+      containerdMirrorAdd: false
       containerdSock: /run/containerd/containerd.sock
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
     serviceMonitor:
