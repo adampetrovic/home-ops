@@ -110,6 +110,12 @@ A selector that matches no route is not an error, so after adding the component 
 
 A `ReferenceGrant` in the `security` namespace authorises cross-namespace access. If adding Authelia to an app in a new namespace, add that namespace to `kubernetes/apps/security/authelia/app/referencegrant.yaml`.
 
+### OIDC Login
+
+- An app with an Authelia OIDC client signs in through OIDC only. Turn off its local or password login, and map the LLDAP `admin` group to the app's admin role where the app supports it. Find the exact option in the app's source at the pinned version, and confirm an admin can sign in through OIDC before turning local login off.
+- Internal-only apps use the issuer `https://auth.petrovic.network` and carry no public-app fence. Public apps use `https://auth.${SECRET_PUBLIC_DOMAIN}`, described under "Public App Containment".
+- When an app moves from `envoy-external` to `envoy-internal`, in the same change switch its issuer, remove its `public-app` label and `app/networkpolicy.yaml`, and drop its `coredns` dependency.
+
 ## Cloudflare Tunnel
 
 External traffic flows:

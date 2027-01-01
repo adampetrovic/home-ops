@@ -101,6 +101,15 @@ Optional substitutions and their defaults:
 | `KOPIUR_CACHE_STORAGECLASS` | `ceph-block-cache` | Mover cache storage class; mounts with `discard` so freed cache blocks return to Ceph |
 | `KOPIUR_PUID` / `KOPIUR_PGID` | `568` | UID/GID the mover runs as; match the app's data ownership |
 
+Set the cache size with `KOPIUR_CACHE_CAPACITY`, never by raising `KOPIUR_CAPACITY`. Kopiur grows an existing cache PVC when the value rises but never shrinks one. To shrink a cache or move it to another storage class:
+
+1. Change the policy in Git and let it reconcile.
+2. Get the operator's approval, and confirm no pod mounts the cache claims.
+3. Delete only the controller-owned cache PVCs. The next backup recreates them.
+4. Verify the new capacity and a successful backup.
+
+Never delete source PVCs or backups to do this, and never add app-managed cache PVC manifests.
+
 ### First Kopiur backup in a namespace
 
 The backup component only works in namespaces that are already set up for Kopiur. Before adding it to an app, check the target namespace. This applies both to a brand-new namespace and to an existing namespace that has never had a backed-up app:
@@ -325,6 +334,10 @@ resources:
 7. If secrets are needed, create `app/externalsecret.yaml` referencing 1Password.
 8. If persistent storage is needed, add the Kopiur backup component to `ks.yaml`.
 9. Add the app `ks.yaml` to the namespace `kustomization.yaml`.
+
+## Removing an Application
+
+Follow the `app-removal` skill in `.pi/skills/app-removal/`. It covers backups, the database, references outside the app's directory, and the steps only the operator can take.
 
 ## Modifying an Existing Application
 

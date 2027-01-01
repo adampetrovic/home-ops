@@ -69,6 +69,21 @@ hubble observe --verdict DROPPED --from-label policy.petrovic.network/public-app
 
 Each node keeps only a small ring buffer of recent flows, so check soon after reproducing a problem. For long-term trends, Prometheus scrapes the `hubble_drop_total` and `hubble_policy_verdicts_total` metrics, labelled by source and destination workload and namespace.
 
+## Querying Prometheus, Alertmanager and Loki
+
+Their web routes sit behind Authelia, so `curl` gets a redirect, and the Alertmanager image has no `wget` for `kubectl exec`. Query them read-only through the API server's service proxy instead. URL-encode each query.
+
+```bash
+P=/api/v1/namespaces/observability/services
+kubectl get --raw "$P/kube-prometheus-stack-prometheus:9090/proxy/api/v1/query?query=<promql>"
+kubectl get --raw "$P/kube-prometheus-stack-alertmanager:9093/proxy/api/v2/alerts?active=true&silenced=false&inhibited=false"
+kubectl get --raw "$P/loki:3100/proxy/loki/api/v1/query?query=<logql>"
+```
+
+- Prometheus keeps 14 days or 18GB, and the size cap trims first. Check `prometheus_tsdb_lowest_timestamp_seconds` before promising a window.
+- Container working set includes page cache. Compare `container_memory_rss` before calling a workload close to its memory limit.
+- Loki streams carry `namespace`, `app`, `pod` and `source` labels, for example `{namespace="media", app="sonarr"}`.
+
 ## Post-Upgrade LoadBalancer/BGP Sanity Check
 
 After any Talos or Kubernetes rollout, especially Tuppr upgrades, explicitly check north/south LoadBalancer services using `externalTrafficPolicy: Local`. `just talos upgrade-check` covers the in-cluster side (ready endpoints and unsilenced `LoadBalancerProbeFailed` alerts); the UCG next-hop check below is still manual. The upgrade process itself is described in `docs/UPGRADE.md`.

@@ -84,6 +84,11 @@ Minor and patch updates carry breaking changes too. "Chart name prefix
 removed" is ambiguous between label values and resource names: settle it
 from the PR or the template, not the sentence.
 
+Check a required Kubernetes, Flux or Talos version against `main` as well
+as the PR's base. A Renovate branch can sit many commits behind `main`, and
+a platform upgrade merged since then changes the answer. When the two
+differ, judge the update against `main` and say which you read.
+
 An update also moves images that appear nowhere in the diff: a chart or
 operator that changes its default images, or stops setting them and
 leaves them to another operator's built-in defaults. Name each such image
