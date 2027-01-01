@@ -35,7 +35,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/actualbudget/actual-server
-              tag: 26.12.0-alpine@sha256:a846c0e2696fb80ef7778def4997bdc906a85356148d4a38f62293b16d01b8bd
+              tag: 27.1.0-alpine@sha256:72221a9a8ee0cbc9c5f1ac7c50cdfd38d194b32228e87fd89331225ad6b98739
             env:
               TZ: Australia/Sydney
               ACTUAL_UPLOAD_FILE_SYNC_SIZE_LIMIT_MB: "500"
