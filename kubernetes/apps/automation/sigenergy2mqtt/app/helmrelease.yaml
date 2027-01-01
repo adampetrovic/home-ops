@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/seud0nym/sigenergy2mqtt
-              tag: 2026.12.12@sha256:04c8a6b45cf784d28d80bbab09c7426dca6629aa2642b66dd7a1700f1b17ef8d
+              tag: 2027.1.1@sha256:2d3dbe90e5dfe18da738443ecde49ebf164178ec4456b8a8dbde8c5572624e08
             env:
               TZ: "Australia/Sydney"
 
