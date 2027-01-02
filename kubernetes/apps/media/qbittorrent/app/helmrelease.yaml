@@ -58,18 +58,26 @@ spec:
               limits:
                 memory: 8Gi
             probes:
-              liveness: &probes
+              liveness:
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
+                  httpGet: &probe-http
                     path: /api/v2/app/version
                     port: *port
                   initialDelaySeconds: 0
                   periodSeconds: 10
+                  timeoutSeconds: 10
+                  failureThreshold: 12
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: *probe-http
+                  initialDelaySeconds: 0
+                  periodSeconds: 10
                   timeoutSeconds: 1
                   failureThreshold: 3
-              readiness: *probes
               startup:
                 enabled: true
                 spec:
